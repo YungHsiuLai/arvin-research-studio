@@ -254,6 +254,8 @@
 .analysis-screening-summary .analysis-report-table tr[data-report-row-id="all"] > *{border-bottom:4px double #274d36}
 .analysis-screening-summary .analysis-report-intro{margin:12px 0 6px;line-height:1.6}
 .analysis-screening-summary .analysis-report-section-documents{margin:0}
+.analysis-screening-summary .screening-flow-link{display:inline-flex;gap:6px;align-items:center;font-weight:600;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.analysis-screening-summary .screening-flow-link::after{content:"↗";font-size:15px}
 @media(max-width:600px){
   .analysis-screening-summary .analysis-record-body,.analysis-screening-summary .analysis-report-section-body{padding:6px}
   .analysis-screening-summary .analysis-report-table th:first-child{min-width:6.6em;width:36%;white-space:pre-line;text-wrap:balance}
@@ -571,6 +573,7 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
   const FIRST_GROUPS = ['prediction', 'measurement'];
   const BRANCH_GROUPS = ['demand', 'supply', 'gap', 'supply_check', 'timing'];
   const pairs = {
+    screeningFlow: ['科技授權分析流程圖', 'Technology licensing analysis flowchart'],
     methods: ['研究設計與方法', 'Research design & methods'],
     introduction: ['以方法為索引，連結各篇研究的實作變體、識別條件與完整講義。', 'Explore methods, their implementations across studies, identification assumptions, and complete handouts.'],
     catalogue: ['方法目錄', 'Method catalogue'], designs: ['研究設計流程', 'Research design pipelines'],
@@ -1160,6 +1163,15 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
         if (!screening) documents.append(label('span', '', 'reportEvidence'), raw('span', '', ': '));
         section.source_ids.forEach(sourceId => {
           const source = sources.get(sourceId); if (!source) return;
+          if (screening && sourceId === 'screening-pipeline') {
+            const flow = label('a', 'analysis-report-source screening-flow-link', 'screeningFlow');
+            const update = () => { flow.href = 'edgar-screening-' + language() + '.html'; };
+            update();
+            window.addEventListener('research-language-change', update, { signal: activeView.controller.signal });
+            flow.target = '_blank'; flow.rel = 'noopener noreferrer'; flow.dataset.sourceId = sourceId;
+            documents.append(flow);
+            return;
+          }
           const link = raw('a', 'analysis-report-source', source.label);
           link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.dataset.sourceId = source.id;
           documents.append(link);

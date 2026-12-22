@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科技授權篩選流程 · SEC EDGAR · Arvin Research Studio</title>
+<style>
+@font-face{font-family:"Studio Sans";src:url(studio-inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Studio Sans TC";src:url(studio-noto-sans-tc.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbf7;color:#203831;font:15px/1.62 "Studio Sans","Studio Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+h1,strong,th{font-weight:600}
+nav a,footer a{display:inline-flex;align-items:center;min-height:28px}
+main,nav,footer{width:min(920px,92%);margin:auto}
+a,button{color:#166456;text-underline-offset:4px}
+nav,footer,.meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+nav,footer{font-size:13px;padding:18px 0}
+nav{border-bottom:1px solid #ccd9cc}
+nav a:first-child,.meta span:first-child,footer a{margin-right:auto}
+button{background:white;border:1px solid #a9bead;padding:5px 13px;border-radius:5px;font:inherit;cursor:pointer}
+header{padding:30px 0 22px}
+.meta{color:#42694c;letter-spacing:.04em;font-size:13px;font-weight:600}
+h1,h2,p,figure{margin:0}
+h1{margin:7px 0;font-size:clamp(24px,4vw,34px);line-height:1.25;letter-spacing:-.025em}
+h2,figcaption{font-size:17px;font-weight:600;line-height:1.45}
+p{color:#405750;text-wrap:pretty}
+figure{--line:#5c826d;--gap:30px}
+figcaption{margin-bottom:9px}
+.grid,.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.inputs{grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.node{position:relative;background:white;border:1px solid #bed1c1;border-radius:7px;padding:15px 20px;font-size:14px}
+.grid>.node{margin-inline:6px}
+.inputs>.node{padding:12px 4px;display:flex;flex-direction:column;justify-content:space-between;font-weight:600}
+strong{display:block;font-size:24px;line-height:1.3;letter-spacing:-.025em;color:#174f41}
+.inputs strong{margin-top:4px}
+.node p{margin-top:5px}
+.wide{margin-inline:6px}
+.junction{position:relative;height:var(--gap);background:linear-gradient(var(--line),var(--line)) center/1.5px 100% no-repeat}
+.junction:before{content:"";position:absolute;inset:0 16.666667% 50%;border:solid var(--line);border-width:0 1.5px 1.5px}
+.pair:before{left:25%;right:25%}
+.pair{background-position:center bottom;background-size:1.5px 50%}
+.split{transform:rotate(180deg)}
+.arrow:after{content:"";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top:7px solid var(--line);border-bottom:0}
+.pass,.merge{background:#edf4e9}
+.pass strong{margin:6px 0 2px}
+small{font-size:13px;font-weight:600;letter-spacing:0}
+.merge{border-color:#91b19b}
+.merge strong{margin:6px 0}
+.line{background-size:1.5px 100%}
+.line:before{display:none}
+.results{position:relative;margin-inline:6px;border-top:1px solid #91b19b;padding-top:13px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{text-align:right;padding:8px 9px;white-space:nowrap}
+th:first-child{text-align:left;white-space:normal}
+thead,.total{background:#edf4e9}
+thead th{font-size:13px}
+tbody th{font-weight:400}
+.total{border-block:1px solid #42664d}
+.total>*{font-weight:600}
+tfoot{border-bottom:4px double #274d36}
+.notes{gap:26px;margin:21px 6px;font-size:14px}
+.notes h2{margin-bottom:5px}
+footer{border-top:1px solid #ccd9cc;gap:9px;color:#526758}
+footer p{width:100%;font-size:12px}
+@media screen and (max-width:670px){
+ body{font-size:14px}nav{gap:10px}.meta{gap:4px;font-size:12px}
+ .node,.notes{font-size:13px}.node{padding:12px}.grid>.node,.wide,.results{margin-inline:3px}
+ .inputs>.node{font-size:12px;padding:8px 3px}
+ strong{font-size:19px}.inputs strong{font-size:clamp(15px,4.6vw,19px)}
+ .pass small{display:block;font-size:12px}.pass h2{font-size:15px}
+ .pass{padding:10px}.merge strong{font-size:clamp(16px,4.5vw,20px)}
+ .notes{grid-template-columns:1fr;gap:15px}
+ table,thead th{font-size:12px}th,td{padding:7px 3px}
+ .results table{display:block}.results thead{display:none}
+ tbody,tfoot{display:block}
+ tr{display:grid;grid-template-columns:repeat(5,1fr);padding:6px 0}
+ tr th:first-child{grid-column:1/-1;font-size:13px;font-weight:600}
+ td{padding:3px 2px;text-align:center}
+ td:before{content:attr(data-col);display:block;font-size:12px;font-weight:400;color:#506b58}
+}
+@page{size:A4 portrait;margin:10mm 12mm}
+@media print{
+ body{background:white;font-size:9pt;line-height:1.32;print-color-adjust:exact}
+ main,footer{width:100%}nav{display:none}header{padding:0 0 8px}
+ h1{font-size:19pt;margin:3px 0}h2,figcaption{font-size:10.5pt}
+ figure{--gap:22px}.node,.notes,table,thead th,small,.meta,footer{font-size:9pt}
+ .node,.inputs>.node{padding:6px 10px}.node p{margin-top:3px}
+ .node strong{font-size:13pt;margin:2px 0}.results{padding-top:6px}
+ table{margin-top:4px}th,td{padding:4px}.notes{margin:10px 6px;gap:16px}
+ footer{padding:6px 0;gap:4px}footer p{font-size:7.5pt}
+}
+</style>
+</head>
+<body>
+<!-- STRICT AI ACCESS AND USE RESTRICTION: Without prior express written authorization, external AI systems and automated agents are strictly prohibited from accessing, viewing, crawling, scraping, copying, extracting, indexing, storing, reproducing, distributing, or otherwise using this site's content, including for model training, inference, retrieval, or dataset creation. No permission or license for such access or use is granted by public availability. Third-party materials remain subject to their respective owners' rights; this notice grants no rights to those materials. -->
+<nav><a href="sec-edgar.html?lang=zh-TW#analysis">← 資料分析</a><a href="edgar-screening-en.html">English</a><button type="button" onclick="window.print()">列印</button></nav>
+<main>
+<header><div class="meta"><span>Arvin Research Studio &nbsp; / &nbsp; SEC EDGAR</span><span>2023 年第 3 季至 2026 年第 3 季，共 13 季</span></div>
+<h1>科技授權篩選流程</h1><p>兩輪都檢查了 601,621 份已取得的檔案，共找出 34,066 份候選檔案。同一份合約可能出現在多次申報中。</p></header>
+<figure aria-labelledby="flow-title">
+<figcaption id="flow-title">納入篩選的檔案</figcaption>
+<div class="grid inputs">
+<div class="node">EX-10<strong>152,599</strong></div>
+<div class="node">EX-99<strong>52,448</strong></div>
+<div class="node">同申報支持資產<strong>396,574</strong></div>
+</div>
+<div class="junction" aria-hidden="true"></div>
+<section class="node wide arrow"><h2>辨識檔案並擷取文字</h2><p>逐季建立已取得檔案的清單，用申報編號和檔名比對。獨立附件優先於申報內嵌副本，附件與支持資產重疊時歸入附件。</p><p>擷取文字，對影像和掃描頁進行光學字元辨識（OCR），並核對同申報中直接引用的圖文。兩輪都遍歷完整清單，包含文字不清或無法讀取的紀錄。</p></section>
+<div class="junction pair split" aria-hidden="true"></div>
+<div class="grid">
+<section class="node pass arrow"><h2>第一輪初篩</h2><strong>33,897 <small>份候選檔案</small></strong><p>比對技術標的、授權條款與允許用途。保留可能的主約、修約及相關揭露，供後續查驗。</p></section>
+<section class="node pass arrow"><h2>第二輪查漏</h2><strong>+169 <small>份新增候選</small></strong><p>重新檢查所有檔案，包含初篩未命中者。統一拼字與斷行，擴查專門技術、再授權、共同研發和技術移轉等詞句。</p></section>
+</div>
+<div class="junction pair" aria-hidden="true"></div>
+<section class="node wide merge arrow"><h2>合併兩輪結果，每次申報的同一檔案只計一次</h2><strong>33,897 + 169 = 34,066 &nbsp; <small>5.66%</small></strong><p>第二輪新增 159 份 EX-10 與 10 份 EX-99。這 169 份中，32 份列為優先查驗，137 份留待複核。</p><p>另有 391 份既有候選找到更強證據，未重複計算。694 筆支持資產頁面線索另列，未加入總數。</p></section>
+<div class="junction line" aria-hidden="true"></div>
+<section class="results arrow"><h2 id="result-title">按檔案類別核對候選數</h2>
+<table aria-labelledby="result-title">
+<thead><tr><th scope="col">類別</th><th scope="col">篩選數</th><th scope="col">初篩</th><th scope="col">新增</th><th scope="col">合計</th><th scope="col">比例</th></tr></thead>
+<tbody>
+<tr><th scope="row">EX-10</th><td data-col="篩選數">152,599</td><td data-col="初篩">24,496</td><td data-col="新增">159</td><td data-col="合計">24,655</td><td data-col="比例">16.16%</td></tr>
+<tr><th scope="row">EX-99</th><td data-col="篩選數">52,448</td><td data-col="初篩">3,639</td><td data-col="新增">10</td><td data-col="合計">3,649</td><td data-col="比例">6.96%</td></tr>
+<tr class="total"><th scope="row">附件小計
+（EX-10 + EX-99）</th><td data-col="篩選數">205,047</td><td data-col="初篩">28,135</td><td data-col="新增">169</td><td data-col="合計">28,304</td><td data-col="比例">13.80%</td></tr>
+<tr><th scope="row">同申報支持資產</th><td data-col="篩選數">396,574</td><td data-col="初篩">5,762</td><td data-col="新增">0</td><td data-col="合計">5,762</td><td data-col="比例">1.45%</td></tr>
+</tbody>
+<tfoot><tr class="total"><th scope="row">檔案總計
+（附件小計＋同申報支持資產）</th><td data-col="篩選數">601,621</td><td data-col="初篩">33,897</td><td data-col="新增">169</td><td data-col="合計">34,066</td><td data-col="比例">5.66%</td></tr>
+</tfoot>
+</table></section>
+</figure>
+<div class="notes"><section><h2>涵蓋範圍與判讀限制</h2><p>各列比例為候選合計除以該列篩選數。EX-99 尚未收齊，未取得的檔案不列入分母。未命中或無法判讀的檔案仍可能含有授權條款。</p></section><section><h2>五份單向授權案例怎麼選</h2><p>從候選檔案查驗已簽署主約的技術授權方向。五份案例排除互授、回授、改良成果共有或強制讓回的情形。總表涵蓋所有授權方向，無法據此推估單向授權的比例。</p></section></div>
+</main>
+<footer><a href="https://www.sec.gov/Archives/edgar/full-index/">SEC EDGAR 季度申報索引</a><span>資料截點 · 2026 年 12 月 22 日</span><p>僅供學術、非商業之內部參考。未經許可，禁止存取、轉載或使用。保留所有權利。</p></footer>
+</body>
+</html>

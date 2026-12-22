@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-22: Add a printable bilingual flowchart below the EDGAR screening table. It shows how the two passes contribute to the final counts and explains how the five one-way examples were chosen.
+
 - 2026-12-22: Label the EDGAR exhibit subtotal and grand total with their components. Mark the subtotal with a single underline and the grand total with a double underline.
 
 - 2026-12-22: Display the five-row EDGAR screening table and coverage notes directly in the analysis page in English and Traditional Chinese. Remove the separate PDF download.
