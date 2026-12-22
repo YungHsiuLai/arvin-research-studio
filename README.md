@@ -1,6 +1,6 @@
 # Arvin Research Studio
 
-SEC EDGAR · [Technology licensing screening summary](edgar-technology-licensing-2023q3-2026q3.pdf) and [five bilingual agreement reviews](sec-edgar.html#analysis) for the Q3 2023 to Q3 2026 filing window.
+SEC EDGAR · [Technology licensing screening summary](edgar-technology-licensing-2023q3-2026q3.pdf) and [five bilingual reviews of one-way licences](https://yunghsiulai.github.io/arvin-research-studio/sec-edgar.html#analysis) for the Q3 2023 to Q3 2026 filing window.
 
 EDGAR「美國海軍授權 DarkPulse」的單篇分析以合約重點開場，列出日期、授權技術、付款與開發條件，並加入國防合約attr差異的研究看法。中英文說明採短句，保留原文與條款位置。
 
