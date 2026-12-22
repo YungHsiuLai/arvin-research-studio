@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-22: Add a one-page English summary of technology licensing candidates in SEC exhibits, with five bilingual cases on software, patents and manufacturing. Each case links the filed agreement and separates the filing date from the contract date.
+
 - 2026-11-24: Remove the category legend above the B2B case highlights.
 
 - 2026-11-24: Reread the five B2B licence agreements in full. Add an original-sentence column to every case table and two governance rows on infringement enforcement and use after the licensee ends the contract; correct several terms, spell out English abbreviations at first use and refresh bundled font coverage.
