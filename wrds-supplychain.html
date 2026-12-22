@@ -242,6 +242,19 @@
 @media(max-width:700px){.analysis-date-summary{padding:14px 16px;gap:10px}.analysis-date-heading{font-size:16px}.analysis-date-records{padding:10px;gap:10px}.analysis-record .library-summary h3{font-size:16px}.sidebar-autohide:not(.sidebar-collapsed) .analysis-date-group{border-left-width:0;border-right-width:0;border-radius:0}.sidebar-autohide:not(.sidebar-collapsed) .analysis-date-records{padding:6px 0}.sidebar-autohide:not(.sidebar-collapsed) .analysis-date-summary{padding:8px}}
 @media print{.analysis-date-records{padding:0}}
 .analysis-report-table:has(.analysis-report-quote){min-width:860px}
+.analysis-screening-summary .analysis-report-scroll{scrollbar-gutter:auto}
+.analysis-screening-summary .analysis-report-table{min-width:0;table-layout:auto;font-size:14px}
+.analysis-screening-summary .analysis-report-table :is(td,th):not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.analysis-screening-summary .analysis-report-table td{white-space:nowrap}
+.analysis-screening-summary :is([data-report-row-id="exhibits"],[data-report-row-id="all"]) :is(th,td){background:#eff5eb;color:#274d36;font-weight:700;border-top:1px solid #bacdb4}
+.analysis-screening-summary .analysis-report-intro{margin:12px 0 6px;line-height:1.6}
+.analysis-screening-summary .analysis-report-section-documents{margin:0}
+@media(max-width:600px){
+  .analysis-screening-summary .analysis-record-body,.analysis-screening-summary .analysis-report-section-body{padding:6px}
+  .analysis-screening-summary .analysis-report-table th:first-child{min-width:6.6em;overflow-wrap:normal}
+  .analysis-screening-summary .analysis-report-table :is(th,td){padding:8px 3px;font-size:11px;line-height:1.4}
+  .analysis-screening-summary .analysis-report-table th{word-break:normal}
+}
 
 .questions-page{max-width:1400px;margin:0 auto;min-width:0;overflow-wrap:anywhere}
 .question-view-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
@@ -1079,8 +1092,10 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
     node.dataset.i18nZh = record[`${key}_zh`]; node.dataset.i18nEn = record[`${key}_en`]; node.dataset.i18nSkip = '';
     return node;
   }
-  function renderReviewedReport(report, recordId, datasetId, contractCase = false) {
+  function renderReviewedReport(report, recordId, datasetId, layout) {
     if (!report || !asArray(report.sections).length) return null;
+    const contractCase = layout === 'contract_case';
+    const screening = layout === 'screening_summary';
     const container = element('div', 'analysis-reviewed-report');
     container.dataset.analysisReportId = recordId;
     const sources = new Map(asArray(report.sources).map(source => [source.id, source]));
@@ -1130,17 +1145,21 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
       const scroll = element('div', 'analysis-report-scroll table-scroll', table);
       scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-labelledby', title.id);
       const body = element('div', 'analysis-report-section-body');
-      if (section.intro_en.trim() || section.intro_zh.trim()) body.append(reportValue('p', 'analysis-report-intro', section, 'intro'));
       body.append(scroll);
+      if (section.intro_en.trim() || section.intro_zh.trim()) {
+        const note = reportValue('p', 'analysis-report-intro', section, 'intro');
+        if (screening) body.append(note); else body.prepend(note);
+      }
       if (asArray(section.source_ids).length) {
-        const documents = element('p', 'analysis-report-section-documents', label('span', '', 'reportEvidence'), raw('span', '', ': '));
+        const documents = element('p', 'analysis-report-section-documents');
+        if (!screening) documents.append(label('span', '', 'reportEvidence'), raw('span', '', ': '));
         section.source_ids.forEach(sourceId => {
           const source = sources.get(sourceId); if (!source) return;
           const link = raw('a', 'analysis-report-source', source.label);
           link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.dataset.sourceId = source.id;
           documents.append(link);
         });
-        body.prepend(documents);
+        if (screening) body.append(documents); else body.prepend(documents);
       }
       // Contract cases keep every table folded so the highlights lead.
       const card = fold(`analysis-report:${datasetId}:${recordId}:${section.id}`, 'analysis-report-section panel', summary, body, index === 0 && !contractCase);
@@ -1180,11 +1199,13 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
     // Contract cases put the agreement date in the title; the generic analysis
     // fields and run date stay in metadata but are not repeated on the card.
     const contractCase = record.card_layout === 'contract_case';
-    const metadata = element('div', 'analysis-record-meta', value('span', 'library-category-badge', record, 'type'), contractCase ? null : element('span', 'analysis-run-date', label('span', 'analysis-run-date-label', 'analysisRunDate'), raw('span', '', ' '), raw('time', '', record.run_date || '—')));
-    // Contract cases omit the generic partial badge; open questions are stated in the text.
-    if (status === 'failed' || (status === 'partial' && !contractCase)) metadata.append(label('span', 'badge neutral', status));
+    const screening = record.card_layout === 'screening_summary';
+    const compact = contractCase || screening;
+    const metadata = element('div', 'analysis-record-meta', value('span', 'library-category-badge', record, 'type'), compact ? null : element('span', 'analysis-run-date', label('span', 'analysis-run-date-label', 'analysisRunDate'), raw('span', '', ' '), raw('time', '', record.run_date || '—')));
+    // Compact cards state limitations in their own text.
+    if (status === 'failed' || (status === 'partial' && !compact)) metadata.append(label('span', 'badge neutral', status));
     const summary = element('summary', 'fold-summary library-summary', element('div', 'fold-heading', metadata, value('h3', '', record, 'title')), indicator('recordOpen', 'recordClose'));
-    const body = element('div', 'analysis-record-body', contractCase ? null : element('dl', 'library-fields', field(record, 'objective', 'objective', 'library-field-wide'), field(record, 'unit', 'unit', 'library-field-wide'), field(record, 'variables'), field(record, 'specification', 'specification', 'library-field-wide'), field(record, 'summary', 'summary', 'library-field-wide'), field(record, 'limitations', 'limitations', 'library-field-wide evidence evidence-open')));
+    const body = element('div', 'analysis-record-body', compact ? null : element('dl', 'library-fields', field(record, 'objective', 'objective', 'library-field-wide'), field(record, 'unit', 'unit', 'library-field-wide'), field(record, 'variables'), field(record, 'specification', 'specification', 'library-field-wide'), field(record, 'summary', 'summary', 'library-field-wide'), field(record, 'limitations', 'limitations', 'library-field-wide evidence evidence-open')));
     if (asArray(record.reviewed_report?.highlights).length) {
       const sources = new Map(record.reviewed_report.sources.map(source => [source.id, source]));
       const points = element('ul', 'analysis-highlight-points');
@@ -1223,7 +1244,7 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
       const highlights = body.querySelector(':scope > .analysis-highlights');
       if (highlights) highlights.after(documents); else body.prepend(documents);
     }
-    const report = renderReviewedReport(record.reviewed_report, record.id, dataset.id, contractCase);
+    const report = renderReviewedReport(record.reviewed_report, record.id, dataset.id, record.card_layout);
     if (report) body.append(report);
     if (!isPublic) {
       if (record.result_status === 'available' && record.results !== undefined) {
@@ -1238,6 +1259,7 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
       }
     }
     const card = fold(`analysis:${dataset.id}:${record.id}`, 'analysis-record', summary, body, false);
+    if (screening) card.classList.add('analysis-screening-summary');
     card.dataset.analysisId = record.id; card.dataset.datasetId = record.dataset_id;
     return card;
   }

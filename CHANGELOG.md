@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-22: Display the five-row EDGAR screening table and coverage notes directly in the analysis page in English and Traditional Chinese. Remove the separate PDF download.
+
 - 2026-12-22: Restrict the five featured cases to one-way technology licences. Show the licensor and licensee on each card. The screening table still covers all candidates.
 
 - 2026-12-22: Add a one-page English summary of technology licensing candidates in SEC exhibits, with five bilingual cases on software, patents and manufacturing. Each case links the filed agreement and separates the filing date from the contract date.
