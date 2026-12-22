@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-22: Document the EDGAR screening rules, keywords, counts at each step and treatment of overlapping matches. Keep the one-page overview and offer a separate print option for the full method.
+
 - 2026-12-22: Add a printable bilingual flowchart below the EDGAR screening table. It shows how the two passes contribute to the final counts and explains how the five one-way examples were chosen.
 
 - 2026-12-22: Label the EDGAR exhibit subtotal and grand total with their components. Mark the subtotal with a single underline and the grand total with a double underline.
