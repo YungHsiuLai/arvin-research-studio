@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-24: Add company identifiers to the technology licensing contracts: gvkey, permno, permco, ticker, CUSIP, ISIN, Capital IQ id and current parent, with the matching rule for each company. The dictionary grows to 160 fields; examples of licensed codes are made up. Correct registrant CIKs that had been given to counterparties.
+
 - 2026-12-23: Add the EDGAR · Technology Licensing Contracts dataset: 1,459 contracts from 34,066 candidate files in the latest three years of filings (Q3 2023 to Q3 2026), with 131 documented fields in six tables and six summary tables with underlined subtotals and totals.
 
 - 2026-12-23: Publish the contract database pipeline in separate English and Traditional Chinese pages. They list the rules, keywords and file counts at each stage, accuracy checks, update steps and next improvements.
