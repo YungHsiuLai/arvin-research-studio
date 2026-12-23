@@ -1,5 +1,9 @@
 # Changelog
 
+- 2026-12-23: Add the EDGAR · Technology Licensing Contracts dataset: 1,459 contracts from 34,066 candidate files in the latest three years of filings (Q3 2023 to Q3 2026), with 131 documented fields in six tables and six summary tables with underlined subtotals and totals.
+
+- 2026-12-23: Publish the contract database pipeline in separate English and Traditional Chinese pages. They list the rules, keywords and file counts at each stage, accuracy checks, update steps and next improvements.
+
 - 2026-12-22: Document the EDGAR screening rules, keywords, counts at each step and treatment of overlapping matches. Keep the one-page overview and offer a separate print option for the full method.
 
 - 2026-12-22: Add a printable bilingual flowchart below the EDGAR screening table. It shows how the two passes contribute to the final counts and explains how the five one-way examples were chosen.
