@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-24: Add public payment terms and more company codes to the technology licensing contracts. News releases, company pages and news reports give terms for 204 of the 633 contracts that hide an amount; each figure keeps its link and sentence. Company codes now include LEI, PermID, FactSet, Revelio, BoardEx, MSCI, RepRisk, RavenPack, Datastream, I/B/E/S, OptionMetrics, DealScan, SEDOL, registration numbers and ROR ids. The dictionary grows to 209 fields in seven tables. Five misread licence fees and one contract date are corrected, and companies listed under two names are merged.
+
 - 2026-12-24: Add company identifiers to the technology licensing contracts: gvkey, permno, permco, ticker, CUSIP, ISIN, Capital IQ id and current parent, with the matching rule for each company. The dictionary grows to 160 fields; examples of licensed codes are made up. Correct registrant CIKs that had been given to counterparties.
 
 - 2026-12-23: Add the EDGAR · Technology Licensing Contracts dataset: 1,459 contracts from 34,066 candidate files in the latest three years of filings (Q3 2023 to Q3 2026), with 131 documented fields in six tables and six summary tables with underlined subtotals and totals.
