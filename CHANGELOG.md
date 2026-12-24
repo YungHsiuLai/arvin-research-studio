@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-24: Add a dataset download beside the field-definition export on the EDGAR · Technology Licensing Contracts page. The ZIP holds eight tables as CSV files, bilingual field notes and a short guide. Codes from data vendors are left out; CIK, EIN, LEI, registration numbers and ROR ids are kept.
+
 - 2026-12-24: Read the SEC reports of the filers for hidden payment terms: 1,935 reports from 8-Ks to prospectuses. Public terms now cover 506 of the 633 contracts that hide an amount, up from 204, including 432 of the 540 hidden royalties. Add yearly fees and the kind of source; the dictionary grows to 213 fields. Correct the licensor and licensee of three contracts. The local site offers the complete contract dataset as one ZIP file; the public site does not include it, because it holds licensed company codes.
 
 - 2026-12-24: Add public payment terms and more company codes to the technology licensing contracts. News releases, company pages and news reports give terms for 204 of the 633 contracts that hide an amount; each figure keeps its link and sentence. Company codes now include LEI, PermID, FactSet, Revelio, BoardEx, MSCI, RepRisk, RavenPack, Datastream, I/B/E/S, OptionMetrics, DealScan, SEDOL, registration numbers and ROR ids. The dictionary grows to 209 fields in seven tables. Five misread licence fees and one contract date are corrected, and companies listed under two names are merged.
