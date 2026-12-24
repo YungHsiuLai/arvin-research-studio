@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-25: Recheck the licensing contract dataset from the SEC index to the main table. It grows from 1,459 to 1,961 contracts, from 39,625 candidate files in the latest three years of filings. New sources are filings downloaded since the first list, exhibit types never screened before, and files the first screening had dropped. Every cell now has a value, NA (no such term) or missing (hidden or not found). Every contract in the main table was read again field by field; a sample of 110 shows 88% to 100% correct by field. Contract dates, company countries, company codes and repeated contracts are corrected. Public payment terms move into the main fields with a source column, so the dictionary has 208 fields.
+
 - 2026-12-24: Add a dataset download beside the field-definition export on the EDGAR · Technology Licensing Contracts page. It is one CSV table with one row per contract. Codes from data vendors are left out; CIK and LEI are kept.
 
 - 2026-12-24: Read the SEC reports of the filers for hidden payment terms: 1,935 reports from 8-Ks to prospectuses. Public terms now cover 506 of the 633 contracts that hide an amount, up from 204, including 432 of the 540 hidden royalties. Add yearly fees and the kind of source; the dictionary grows to 213 fields. Correct the licensor and licensee of three contracts. The local site offers the complete contract dataset as one ZIP file; the public site does not include it, because it holds licensed company codes.
