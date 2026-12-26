@@ -1,5 +1,9 @@
 # Changelog
 
+- 2026-12-26: Fill the missing cells of the licensing contract table. They fall from 4,293 to 539: 1,456 now hold a value, and 2,264 are confirmed as not existing (NA). Most of what is left are amounts that 262 contracts black out and no public document prints. The table has 2,091 contracts in the latest three years of filings, after 14 repeated filings were merged and one wrong merge was split. Royalty form, contract type, role of the filer and company codes are corrected. A new section of the pipeline page shows where each kind of value was found and how to check it.
+
+- 2026-12-25: Read all 221,533 excluded files again, which adds 143 licensing contracts (2,104 in all). The main table shrinks from 95 to 44 columns, and the most complete contracts come first. The other fields stay in the detail table.
+
 - 2026-12-25: Extend the mindful index checks. The workflow now tests every yearly change against its sampling error and against the change of the same households, and lists the products behind each clear drop. A sixth do-file draws the new index next to an older version and compares it with a published chart. The check file cites public price data and published studies for the 2019 pause in cage-free eggs.
 
 - 2026-12-25: Recheck the licensing contract dataset from the SEC index to the main table. It grows from 1,459 to 1,962 contracts, from 39,638 candidate files in the latest three years of filings. New sources are filings downloaded since the first list, exhibit types never screened before, and files the first screening had dropped. Every cell now has a value, NA (no such term) or missing (hidden or not found). Every contract in the main table was read again field by field; a sample of 110 shows 88% to 100% correct by field. Contract dates, company countries, company codes and repeated contracts are corrected. Public payment terms move into the main fields with a source column, so the dictionary has 208 fields.
