@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-26: Explain every column of the main licensing contract table: meaning, the rule used to decide it, the unit and a real example, in both languages. The guide stands on the pipeline page and in the field notes. Five columns now say their unit in the name: license_fee_orig_ccy, milestone_total_orig_ccy, has_milestone_payment, licensor_prior_deals_count and licensee_prior_deals_count. No value changed.
+
 - 2026-12-26: Give every project of the workspace its own folder. The programs, tests, catalog and documents of this site now stand in one folder. The contract collection, the shared royalty data, the mindful index, the local-news models and the literature each have their own folder with programs, data, documents and tests. One small settings file tells the site where the other projects are. Links, tests and the build follow the new places, and the content of this site stays the same. Each Stata project now needs one line for its folder, and the news models are one complete do-file instead of two templates. Files that no program uses are kept apart in a list with their size and the reason. The public README now gives the current number of tables and columns.
 
 - 2026-12-26: Cut the main licensing contract table further, from 33 to 27 columns, so that rarely filled columns do not make it look empty. Six-digit CUSIP, gvkey and permno move to the detail table. The local file now has the same columns as the public download. Correct the yearly fee of 31 contracts in the detail table.
