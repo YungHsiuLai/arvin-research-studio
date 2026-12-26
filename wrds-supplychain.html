@@ -1337,7 +1337,7 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
     const n = el('button', 'button small', label('span', '', key)); n.type = 'button'; n.addEventListener('click', fn); return n;
   }
   function link(key, href, local = false) {
-    if (!href || (local ? !/^\.\.\/(?:literature\/(?:papers|notes)\/|docs\/)/.test(href) : !/^https:\/\//.test(href))) return null;
+    if (!href || (local ? !/^\.\.\/\.\.\/literature\/(?:papers|notes)\//.test(href) : !/^https:\/\//.test(href))) return null;
     const n = el('a', 'button small', label('span', '', key)); n.href = href;
     if (!local) { n.target = '_blank'; n.rel = 'noopener noreferrer'; }
     return n;
