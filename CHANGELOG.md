@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-26: Cut the main licensing contract table further, from 33 to 27 columns, so that rarely filled columns do not make it look empty. Six-digit CUSIP, gvkey and permno move to the detail table. The local file now has the same columns as the public download. Correct the yearly fee of 31 contracts in the detail table.
+
 - 2026-12-26: Cut the main licensing contract table from 44 to 33 columns. It keeps the requested fields and four company codes for each side: CIK, six-digit CUSIP, gvkey and permno. The other 11 columns, among them the payment note, LEI and Capital IQ id, move to the detail table unchanged. The public download now has 27 columns.
 
 - 2026-12-26: Let the mindful index run for one product type at a time. One line in the settings file chooses the product types, and a run replaces only their rows in the result files. The settings, words, brands and single corrections of each product type now stand in one block that the Stata editor can fold. A new do-file computes the index a second time with the method of the reference paper, as far as its text describes it, and puts both series next to each other. The automated test checks this file by hand-calculated shares, and checks that a run with one product type leaves all other results unchanged. In the check of the largest buyers, households exactly at the one percent limit now always stay in, so every run gives the same numbers.
