@@ -267,6 +267,9 @@
   .analysis-screening-summary .analysis-report-table :is(th,td){padding:8px 3px;font-size:12px;line-height:1.4}
   .analysis-screening-summary .analysis-report-table th{word-break:normal;overflow-wrap:normal}
 }
+.analysis-report-figure{margin:0 0 16px}.analysis-report-figure img{display:block;width:100%;max-width:960px;height:auto;border:1px solid #dce5d6;border-radius:6px;background:#fff}.analysis-report-figure figcaption{margin-top:6px;font-size:13px}.analysis-report-figure figcaption a{display:inline-block;padding:4px 0}
+.analysis-explorer-link{margin-bottom:16px;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+[data-analysis-report-id^="edgar-license-statistics"] .analysis-report-table :is(td,th):not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
 
 .questions-page{max-width:1400px;margin:0 auto;min-width:0;overflow-wrap:anywhere}
 .question-view-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
@@ -579,6 +582,8 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
   const BRANCH_GROUPS = ['demand', 'supply', 'gap', 'supply_check', 'timing'];
   const pairs = {
     screeningFlow: ['科技授權分析流程圖', 'Technology licensing analysis flowchart'],
+    figureOpen: ['在互動圖表中開啟', 'Open in the interactive charts'], figureLarge: ['開啟大圖', 'Open full size'],
+    explorer: ['互動圖表：自己選欄位、篩選與分組', 'Interactive charts: choose a column, filter and compare'],
     contractPipeline: ['完整流程、規則與交接說明', 'Full pipeline, rules and handover guide'],
     methods: ['研究設計與方法', 'Research design & methods'],
     introduction: ['以方法為索引，連結各篇研究的實作變體、識別條件與完整講義。', 'Explore methods, their implementations across studies, identification assumptions, and complete handouts.'],
@@ -1106,6 +1111,22 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
     node.dataset.i18nZh = record[`${key}_zh`]; node.dataset.i18nEn = record[`${key}_en`]; node.dataset.i18nSkip = '';
     return node;
   }
+  // A picture follows the interface language. Its link opens the live chart when there is one.
+  function reportFigure(figure) {
+    const image = document.createElement('img'), open = element('a', ''), caption = label('a', 'analysis-report-source', figure.view ? 'figureOpen' : 'figureLarge');
+    image.width = figure.width; image.height = figure.height; image.loading = 'lazy'; image.decoding = 'async';
+    const update = () => {
+      const file = figure['file_' + language()];
+      image.src = file; image.alt = figure['alt_' + language()];
+      open.href = caption.href = figure.view ? explorerPage() + '#' + figure.view + '&lang=' + language() : file;
+    };
+    update();
+    window.addEventListener('research-language-change', update, { signal: activeView.controller.signal });
+    [open, caption].forEach(link => { link.target = '_blank'; link.rel = 'noopener noreferrer'; });
+    open.append(image);
+    return element('figure', 'analysis-report-figure', open, element('figcaption', '', caption));
+  }
+  const explorerPage = () => 'edgar-contracts-explorer.html?lang=' + language();
   function renderReviewedReport(report, recordId, datasetId, layout) {
     if (!report || !asArray(report.sections).length) return null;
     const contractCase = layout === 'contract_case';
@@ -1164,6 +1185,7 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
         const note = reportValue('p', 'analysis-report-intro', section, 'intro');
         if (screening) body.append(note); else body.prepend(note);
       }
+      if (section.figure) body.prepend(reportFigure(section.figure));
       if (asArray(section.source_ids).length) {
         const documents = element('p', 'analysis-report-section-documents');
         if (!screening) documents.append(label('span', '', 'reportEvidence'), raw('span', '', ': '));
@@ -1195,6 +1217,12 @@ body.is-resizing-column,body.is-resizing-column *{cursor:col-resize!important;us
     begin(root);
     const analyses = asArray(records).filter(record => record.dataset_id === dataset.id);
     root.append(heading('analysis', 'analysisIntro'));
+    if (dataset.explorer) {
+      const link = label('a', 'button analysis-explorer-link', 'explorer'), update = () => { link.href = explorerPage(); };
+      update(); link.id = 'contract-explorer-link';
+      window.addEventListener('research-language-change', update, { signal: activeView.controller.signal });
+      root.append(element('p', '', link));
+    }
     if (!analyses.length) { root.append(label('p', 'library-empty', 'noAnalysis')); return; }
     // Group by the latest reviewed date (the report review date when present,
     // otherwise the run date). Newest first; catalogue order within a date.

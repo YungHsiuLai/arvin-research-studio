@@ -20,7 +20,7 @@ Research design & methods新增Loghmani–Goli（2026）的雙語方法講義、
 
 [SEC EDGAR · Technology licensing screening table and five one-way licences](https://yunghsiulai.github.io/arvin-research-studio/sec-edgar.html?lang=en#analysis) · Q3 2023 to Q3 2026
 
-[EDGAR · Technology Licensing Contracts](https://yunghsiulai.github.io/arvin-research-studio/edgar-technology-licensing-contracts.html?lang=en#analysis) · 1,459 contracts from the latest three years of filings, Q3 2023 to Q3 2026 · [Pipeline (English)](https://yunghsiulai.github.io/arvin-research-studio/edgar-contracts-pipeline-en.html) · [流程說明（中文）](https://yunghsiulai.github.io/arvin-research-studio/edgar-contracts-pipeline-zh.html)
+[EDGAR · Technology Licensing Contracts](https://yunghsiulai.github.io/arvin-research-studio/edgar-technology-licensing-contracts.html?lang=en#analysis) · contracts from the latest three years of filings · [Interactive charts](https://yunghsiulai.github.io/arvin-research-studio/edgar-contracts-explorer.html?lang=en) · [互動圖表](https://yunghsiulai.github.io/arvin-research-studio/edgar-contracts-explorer.html?lang=zh) · [Pipeline (English)](https://yunghsiulai.github.io/arvin-research-studio/edgar-contracts-pipeline-en.html) · [流程說明（中文）](https://yunghsiulai.github.io/arvin-research-studio/edgar-contracts-pipeline-zh.html)
 
 [查看更新紀錄](CHANGELOG.md)
 

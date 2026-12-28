@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-28: Add interactive charts and descriptive statistics for the licensing contracts of the latest three years of filings. The new page shows any column as a distribution, a cumulative curve or groups, puts two columns against each other, and builds the three statistics tables for any filter. A click on a mark lists the contracts behind it with their SEC files, and the address keeps the view for a meeting. The data analysis page now holds the same results as 12 tables with 9 pictures. Analysis reports can carry pictures from now on.
+
 - 2026-12-28: Add 17 contracts to the licensing contract table, which now has 2,108. They come from 4,055 files of the third quarter of 2023 that were downloaded later; the period stays the latest three years of filings (2023-07-03 to 2026-10-27). No contract left the table. Readers went through every contract file that the program had set aside and found 6 of the 17.
 
 - 2026-12-26: Explain every column of the main licensing contract table: meaning, the rule used to decide it, the unit and a real example, in both languages. The guide stands on the pipeline page and in the field notes. Five columns now say their unit in the name: license_fee_orig_ccy, milestone_total_orig_ccy, has_milestone_payment, licensor_prior_deals_count and licensee_prior_deals_count. No value changed.
