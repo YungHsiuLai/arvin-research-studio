@@ -22,28 +22,48 @@ button,select{font:inherit;color:inherit;background:#fff;border:1px solid #a9bea
 button:hover,select:hover{border-color:var(--green)}
 :focus-visible{outline:2px solid #1b64be;outline-offset:2px}
 button[aria-pressed=true],button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
-.top{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.top{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:9px 20px;background:#fff;border-bottom:1px solid var(--line)}
 .top h1{margin-right:auto}
-.top small{display:block;color:var(--muted);font-size:12px;font-weight:400}
-.bar{display:flex;gap:8px 10px;align-items:end;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:3}
-.bar label{display:grid;gap:2px;font-size:12px;color:var(--muted)}
-.bar select{font-size:13px;color:var(--ink);max-width:190px}
+.top small{color:var(--muted);font-size:13px;font-weight:400;margin-left:12px}
+.bar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;padding:8px 20px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:3}
+.bar label{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.bar select{font-size:13px;color:var(--ink);max-width:170px}
+#fold,.phone{display:none}
+button.link{border-color:transparent;background:none;color:var(--green);text-decoration:underline;text-underline-offset:3px;padding:4px 6px}
+.chip{background:var(--soft);border-color:var(--green);font-size:13px}
 .bar select.on{border-color:var(--green);background:var(--soft);font-weight:600}
 .bar .count{margin-left:auto;font-size:13px;color:var(--muted);align-self:center}
 .bar .count b{font-size:20px;color:var(--ink);font-weight:600}
-.page{display:grid;grid-template-columns:286px minmax(0,1fr);gap:18px;padding:18px 20px 40px;max-width:1500px;margin:auto}
-.side{display:grid;gap:14px;align-content:start}
+.page{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;padding:12px 20px 40px;max-width:1500px;margin:auto}
+.side{display:grid;gap:10px;align-content:start}
+.page.wide{grid-template-columns:minmax(0,1fr)}
+.page.two{max-width:1160px}
 .group h3{color:var(--muted);font-size:12px;margin:0 0 5px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 8px;align-items:center;width:100%;text-align:left;border-color:transparent;background:transparent;padding:5px 9px;min-height:44px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 8px;align-items:center;width:100%;text-align:left;border-color:transparent;background:transparent;padding:5px 9px;min-height:34px}
 .item:hover{background:#fff}
 .item[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--green);box-shadow:inset 3px 0 var(--green)}
-.item code{grid-column:1;font:12px/1.3 Consolas,ui-monospace,monospace;color:var(--muted);font-weight:400;overflow-wrap:anywhere}
-.item span{grid-column:1}
-.item svg{grid-column:2;grid-row:1/3}
-.main{display:grid;gap:16px;align-content:start;min-width:0}
+.item svg{grid-column:2;color:#bcc6bf}
+.item[aria-pressed=true] svg{color:var(--data)}
+.main{display:grid;gap:12px;align-content:start;min-width:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+h2 small{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
+.ask{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px}
+.ask select{font-size:14px;max-width:min(420px,70vw)}
+.views{display:inline-flex;gap:6px;align-items:center;margin-left:auto}
+.answer{margin:2px 0 0}
+.answer .say{font-size:23px;line-height:1.35;color:#191919;max-width:46em}
+.answer .say b{font-weight:700;color:var(--green)}
+.answer .counts{font-size:15px;margin-top:3px}
+.answer .sub{font-size:13px;color:var(--muted)}
+#chart-card h2{font-size:14px;color:var(--muted)}
+#chart-card footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #e5ece3;font-size:13px;color:var(--muted)}
+#chart-card footer span{margin-right:auto}
+#chart-card footer button{font-size:13px;color:var(--ink)}
 .card>p{color:var(--muted);max-width:86ch}
-.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0 6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 6px}
+.tools.first{margin:0 0 6px}
+.tools .right{display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-left:auto}
+#table,#chart-card{scroll-margin-top:62px}
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px}
 .tools label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
 .tools input{width:18px;height:18px;accent-color:var(--green)}
@@ -51,29 +71,39 @@ button[aria-pressed=true],button[aria-selected=true]{background:var(--green);bor
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:12px;height:12px;border-radius:3px}
 .chart{overflow-x:auto}
-.chart svg{display:block;min-width:560px;width:100%;height:auto}
+.chart svg{display:block;width:100%;max-width:1080px;height:auto}
+.chart.wide svg{min-width:760px}
+.mark:focus{outline:none}
+.mark:focus-visible{stroke:#191919;stroke-width:2.5px;outline:2px solid #1b64be;outline-offset:1px}
 svg text{font-family:"Studio Sans","Studio Sans TC","Noto Sans TC","Microsoft JhengHei",sans-serif;fill:#191919}
 svg text.dim{fill:#5c5c5c}
 svg [data-i]{cursor:pointer}
 svg [data-i]:hover .mark,svg .mark[data-i]:hover{opacity:.78}
 .note{font-size:13px;color:var(--muted);margin-top:6px}
+.note summary{cursor:pointer;padding:3px 0}
 .scroll{overflow-x:auto;margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:6px 9px;text-align:right;border-bottom:1px solid #e5ece3;white-space:nowrap}
+thead th{white-space:normal;vertical-align:bottom;min-width:5.5em}
 th:first-child,td:first-child{text-align:left;white-space:normal;min-width:130px}
 thead th{font-weight:600;color:var(--muted);border-bottom:1px solid #42664d}
 tbody th{font-weight:400}
 tbody tr.head th{background:var(--soft);font-weight:600}
 .list td,.list th{text-align:left;white-space:normal;vertical-align:top}
 .list td:last-child{white-space:nowrap}
-.presets{display:flex;flex-wrap:wrap;gap:6px}
-.presets button{font-size:13px;min-height:32px;background:var(--soft);border-color:#cfdfca}
-#contracts{scroll-margin-top:132px}
+#contracts{scroll-margin-top:96px;outline:0}
+#more{margin-top:10px}
 #tip{position:fixed;z-index:9;pointer-events:none;background:#191919;color:#fff;border-radius:6px;padding:7px 10px;font-size:13px;line-height:1.45;max-width:300px;white-space:pre-line}
 .embed{background:#fff}
 .embed .card{border:0;border-radius:0;padding:20px 24px;width:960px}
-.embed .chart svg{min-width:0}
-@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);padding:14px 12px 30px}.bar{position:static;padding:10px 12px}.top{padding:10px 12px}.side .group{overflow-x:auto}.side .group div{display:flex;gap:6px}.item{width:auto;flex:none;grid-template-columns:auto;border-color:var(--line);background:#fff}.item svg,.item code{display:none}}
+.embed .chart svg{min-width:0;max-width:none}
+.present .bar,.present .side,.present #save,.present #lang,.present .top a,.present .top small,.present footer button{display:none}
+.present .page{grid-template-columns:minmax(0,1fr);padding-top:10px}
+.present .chart:not(.wide) svg{max-width:none;max-height:calc(100vh - 330px)}
+.present .answer .say{font-size:32px}
+.present .answer .counts{font-size:19px}
+.present #chart-card h2{font-size:18px}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);padding:12px 12px 30px}.bar{position:static;padding:8px 12px}.top{padding:10px 12px;gap:8px}.top h1{width:100%}.top button{padding:4px 9px;font-size:13px}#full,.side,#extra{display:none}.top small{display:block;margin:0}.answer .say{font-size:20px}.views{margin-left:0}.views select{max-width:210px}.tools .right{margin-left:0}#fold,.phone{display:inline-block}.bar:not(.open) label{display:none}.ask label{display:inline-flex;align-items:center;gap:6px}#contracts{scroll-margin-top:8px}}
 @media print{.bar,.side,.top button,.tools,.presets{display:none}.page{display:block}.card{break-inside:avoid;margin-bottom:12px}}
 </style>
 </head>
@@ -195,7 +225,7 @@ tbody tr.head th{background:var(--soft);font-weight:600}
     const words = raw.words[name];
     return [name, words ? words[values[i]] : values[i]];
   }))));
-  const BLUE = '#257de0', COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac'], W = 900;
+  const BLUE = '#257de0', COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac']; let W = 900;
   const esc = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   /* ---------- wording ---------- */
@@ -218,18 +248,22 @@ tbody tr.head th{background:var(--soft);font-weight:600}
     all: ['All', '全部'], from: ['Signed from', '簽約年份從'], to: ['to', '到'], reset: ['Clear filters', '清除篩選'], contracts: ['contracts', '份合約'],
     one: ['One column', '單一欄位'], two: ['Two columns', '兩個欄位'], tables: ['Summary tables', '三張統計表'], copy: ['Copy link', '複製連結'], copied: ['Copied', '已複製'], full: ['Full screen', '全畫面'],
     hist: ['Distribution', '分布圖'], cdf: ['Cumulative curve', '累積曲線'], box: ['Compare groups', '分組比較'], bars: ['Counts', '長條圖'], by: ['Group by', '分組'], none: ['No grouping', '不分組'],
-    zero: ['Leave out zeros', '不含 0'], pct: ['Show percentages', '顯示百分比'], png: ['Save chart (PNG)', '下載圖片'], csv: ['Save table (CSV)', '下載表格'],
-    n: ['N', '有值'], na: ['NA', 'NA'], missing: ['missing', 'missing'], ccy: ['Not USD', '非美元'], zeros: ['Zeros', '等於 0'], mean: ['Mean', '平均'], sd: ['SD', '標準差'], median: ['Median', '中位數'], max: ['Max', '最大'],
+    free: ['Include royalty-free contracts', '包含免權利金的合約'], freelow: ['Include rates of 0%', '包含 0% 的費率'], zerolow: ['rate of 0%', '費率是 0%'], toofew: ['Too few contracts for this chart. The table shows what there is.', '份數太少，畫不出這張圖；現有的數字請看下面的表格。'], lacking: ['no usable value in one of the two columns', '其中一欄沒有可用的值'], pct: ['Show percentages', '顯示百分比'], png: ['Save chart (PNG)', '下載圖片'], csv: ['Save table (CSV)', '下載表格'],
+    n: ['N', '有值'], na: ['No such term', '沒有這項'], missing: ['Blacked out or not found', '被遮住或查不到'], ccy: ['Not USD', '非美元'], zeros: ['Zeros', '等於 0'], mean: ['Mean', '平均'], sd: ['SD', '標準差'], median: ['Median', '中位數'], max: ['Max', '最大'],
     group: ['Group', '組別'], value: ['Value', '值'], share: ['Share', '占比'], x: ['Horizontal', '橫軸'], y: ['Vertical', '縱軸'], every: ['All contracts', '全部合約'],
-    presets: ['Questions to start with', '常用問題'], empty: ['No contract has a value here. Clear a filter.', '這個條件下沒有值，請放寬篩選。'],
-    listed: ['Contracts behind this mark', '這一格背後的合約'], showing: ['Showing the first 100.', '只列前 100 份。'], date: ['Signed', '簽約日'], name: ['Contract', '合約'], parties: ['Licensor → licensee', '授權方 → 被授權方'], open: ['SEC file', 'SEC 原文'], close: ['Close', '收起'],
-    boxnote: ['Dot: median. Thick bar: middle 50%. Thin line: 10th to 90th percentile. Groups with fewer than 5 values are left out.', '點是中位數，粗線是中間 50%，細線是第 10 到第 90 百分位。少於 5 份的組不畫。'],
+    presets: ['Question', '常用問題'], pick: ['Choose a question…', '選一個問題…'], empty: ['No contract has a value here. Clear a filter.', '這個條件下沒有值，請放寬篩選。'],
+    listed: ['Contracts behind this mark', '這一格背後的合約'], more: ['Show 100 more', '再看 100 份'], date: ['Signed', '簽約日'], name: ['Contract', '合約'], parties: ['Licensor → licensee', '授權方 → 被授權方'], open: ['SEC file', 'SEC 原文'], close: ['Close', '收起'],
+    half: ['middle half of the contracts', '中間一半的合約'], tails: ['10th to 90th percentile', '第 10 到第 90 百分位'], fewnote: ['Groups with fewer than 30 contracts: one contract can move the number.', '不到 30 份的組，數字容易受單一合約影響。'],
     cdfnote: ['Each curve shows the share of contracts at or below a value. A curve further right has higher values.', '曲線表示不超過該值的合約占幾成；曲線越靠右，數值越高。'],
-    top5: ['Only the five largest groups are drawn.', '只畫最大的五組。'], clicktip: ['Click a mark to list its contracts.', '點一下圖上的長條或點，可列出合約。'],
-    rho: ['Spearman rank correlation', 'Spearman 等級相關'], rownote: ['Each row adds to 100%.', '每一列加總是 100%。'], equal: ['equal amounts', '兩者相等'],
+    clicktip: ['Click a mark to list its contracts.', '點一下圖上的長條或點，可列出合約。'], dottip: ['Click a dot on the line to list all contracts of the group.', '點一下線上的點，可列出整組合約。'], inside: ['Percentages are shares within each group.', '百分比是各組內的占比。'],
+    bins: ['Bars further right cover a wider range of values.', '越右邊的長條，涵蓋的數值範圍越大。'],
+    rho: ['Spearman rank correlation', 'Spearman 等級相關'], rownote: ['Each row adds to 100%.', '每一列加總是 100%。'], equal: ['equal amounts', '兩個金額相等'], equalnote: ['The dashed line marks equal amounts; it is not a trend. Milestones are the most that could be paid.', '虛線表示兩個金額相等，不是趨勢線。里程碑金是最多可能付的錢。'], logs: ['Logarithmic scale: each step is ten times the one before.', '對數刻度：每一格是前一格的 10 倍。'], darker: ['Darker dots stand for several contracts.', '較深、較大的點代表好幾份合約。'], strip: ['Values beyond the scale stand in the grey strip.', '超出刻度的值放在灰色區。'],
     t1: ['Table 1. Summary statistics', '表 1　敘述統計'], t1b: ['Table 1b. Shares', '表 1b　類別占比'], t2: ['Table 2. Groups compared', '表 2　分組比較'], t3: ['Table 3. Rank correlations', '表 3　等級相關'],
     t2note: ['Medians, with the number of contracts in brackets. Royalties above zero only; amounts in USD only. No test is applied.', '中位數，括號內是份數。權利金只看大於 0，金額只看美元。沒有做檢定。'],
-    t3note: ['Spearman. Royalty above zero only; amounts in USD only. Point at a cell for N. No test is applied.', 'Spearman。權利金只看大於 0，金額只看美元。指著格子可看份數。沒有做檢定。'], var: ['Variable', '變數'],
+    t3note: ['Spearman. Royalty above zero only; amounts in USD only. Point at a cell for N. A dash: fewer than 10 contracts, or one side never varies. No test is applied.', 'Spearman。權利金只看大於 0，金額只看美元。指著格子可看份數。橫線表示不到 10 份，或其中一項都一樣。沒有做檢定。'], var: ['Variable', '變數'],
+    save: ['Save view', '儲存畫面'], saved: ['Saved in this browser', '存在這個瀏覽器'], remove: ['Remove', '移除'], failed: ['Copy the address bar instead', '請改為複製網址列'], keepoff: ['Remove this view', '移除這個畫面'], choose: ['Open a saved view…', '開啟儲存的畫面…'], morefilters: ['More filters', '更多篩選'], fewerfilters: ['Fewer filters', '收起篩選'], source: ['Source: SEC EDGAR, contracts filed ', '來源：SEC EDGAR，近三年申報的合約 '], about: ['About this chart', '關於這張圖'], totable: ['View table ↓', '看表格 ↓'], tochart: ['Back to the chart ↑', '回到圖 ↑'], swap: ['Swap axes', '交換橫縱軸'], under30: ['fewer than 30 contracts', '不到 30 份'], valued: ['contracts with a value', '份有值'], spearman: ['Spearman rank correlation ', 'Spearman 等級相關 '],
+    leave: ['Leave full screen', '離開全畫面'], filters: ['Filters', '篩選'], field: ['Column', '欄位'],
+    of: ['contracts', '份'], total: ['Contracts in this view: ', '符合篩選的合約：'], out: ['not counted: ', '不列入計算：'], royaltyfree: ['royalty-free', '免權利金'], positive: ['Median above 0', '大於 0 的中位數'], both: ['contracts show both', '份兩個值都有'], ratio: ['median of milestones ÷ fee', '里程碑金是授權費的幾倍（中位數）'], rest: ['Other', '其他'], omitted: ['groups are not drawn, because they are small or beyond the limit. The table has them.', '組沒有畫，因為份數太少或組數太多；下面的表格都有。'], words: ['In the data file, "no such term" is NA and "blacked out or not found" is missing.', '資料檔裡，「沒有這項」寫成 NA，「被遮住或查不到」寫成 missing。'], column: ['Column in the data file: ', '資料檔欄名：'], small: ['Small charts: all contracts', '小圖是全部合約'],
     yes: ['Contracts', '份數'], milestoneShare: ['With milestones', '有里程碑金'],
   };
   const saved = new URLSearchParams(location.search).get('lang') || '';
@@ -264,12 +298,12 @@ tbody tr.head th{background:var(--soft);font-weight:600}
   const US = ['Companies that file with the SEC are often in the United States, so this is not a world market share.', '向 SEC 申報的公司多半在美國，所以不代表全球市占。'];
   const FLOOR = ['Counted within this database, so it is a lower bound.', '只數這個資料庫裡的合約，所以是下限。'];
   const FIELDS = [
-    num('royalty_max_pct', 'pay', ['Royalty rate, highest', '權利金費率（最高）'], ['Percent of sales or revenue. 0% means that the contract says royalty-free. Wording such as "low double digit" is turned into a range, so some values pile up at 3, 6, 9 and 13.', '按銷售額或收入計。0% 是合約寫明免權利金。只寫 low double digit 這類說法時，依固定對照換成數字，所以 3、6、9、13 會特別多。'], percent, byTwo, { zeros: true }),
-    num('royalty_min_pct', 'pay', ['Royalty rate, lowest', '權利金費率（最低）'], ['Percent of sales or revenue. The same as the highest rate when there is only one rate.', '按銷售額或收入計。只有一個費率時，和最高費率相同。'], percent, byTwo, { zeros: true }),
-    num('license_fee_usd', 'pay', ['Licence fee (USD)', '授權費（美元）'], ['Upfront and other one-time fees. Contracts in other currencies are left out and counted in the table. The scale is logarithmic.', '簽約金與其他一次性費用。非美元合約不畫，份數列在表中。橫軸是對數刻度。'], dollars, cash, { log: true, source: 'license_fee_orig_ccy' }),
-    num('milestone_total_usd', 'pay', ['Milestones, maximum (USD)', '里程碑金上限（美元）'], ['The most that could be paid, not what was paid. Contracts in other currencies are left out and counted in the table. The scale is logarithmic.', '最多可能付多少，不是已經付的錢。非美元合約不畫，份數列在表中。橫軸是對數刻度。'], dollars, cash, { log: true, source: 'milestone_total_orig_ccy' }),
+    num('royalty_max_pct', 'pay', ['Royalty rate, highest', '權利金費率（最高）'], ['Percent of sales or revenue. 0% means that the contract says royalty-free. Wording such as "low double digit" is turned into a range, so some values pile up at 3, 6, 9 and 13.', '按銷售額或收入計。0% 是合約寫明免權利金。只寫 low double digit 這類說法時，依固定對照換成數字，所以 3、6、9、13 會特別多。'], percent, byTwo, { free: true }),
+    num('royalty_min_pct', 'pay', ['Royalty rate, lowest', '權利金費率（最低）'], ['Percent of sales or revenue. The same as the highest rate when there is only one rate.', '按銷售額或收入計。只有一個費率時，和最高費率相同。'], percent, byTwo, { free: true }),
+    num('license_fee_usd', 'pay', ['Licence fee (USD)', '授權費（美元）'], ['Upfront and other one-time fees.', '簽約金與其他一次性費用。'], dollars, cash, { log: true, source: 'license_fee_orig_ccy' }),
+    num('milestone_total_usd', 'pay', ['Milestones, maximum (USD)', '里程碑金上限（美元）'], ['The most that could be paid, not what was paid.', '最多可能付多少，不是已經付的錢。'], dollars, cash, { log: true, source: 'milestone_total_orig_ccy' }),
     num('milestone_to_fee', 'pay', ['Milestones ÷ licence fee', '里程碑金是授權費的幾倍'], ['Calculated for contracts that show both amounts in USD. The top part is a possible maximum, not an expected payment.', '只算兩個金額都有、而且都是美元的合約。里程碑金是可能的上限，不是預期會付的錢。'], times, range([0.3, 1, 3, 10, 30, 100, 300], times), { log: true, source: 'calculated' }),
-    num('royalty_spread', 'pay', ['Royalty range, highest − lowest', '權利金高低差'], ['In percentage points, for contracts with a royalty above zero. Part of the range comes from wording such as "mid single digit", so it does not prove tiers.', '單位是百分點，只算有權利金的合約。部分差距來自 mid single digit 這類說法，不代表一定有分級。'], plain, byTwo.map(bin => ({ ...bin, label: bin.label.replace('%', '') })), { zeros: true, source: 'calculated' }),
+    num('royalty_spread', 'pay', ['Royalty range, highest − lowest', '權利金高低差'], ['In percentage points, for contracts with a royalty above zero. Part of the range comes from wording such as "mid single digit", so it does not prove tiers.', '單位是百分點，只算有權利金的合約。部分差距來自 mid single digit 這類說法，不代表一定有分級。'], plain, byTwo.map(bin => ({ ...bin, label: bin.label.replace('%', '') })), { source: 'calculated' }),
     cat('payment_mix', 'pay', ['Payment mix', '付款組合'], ['Which of the three payments the contract has. A blacked-out amount counts as present. Royalty means a percentage rate; a fixed amount per unit is not counted.', '合約有哪幾種付款；金額被遮住也算有。權利金只指百分比費率，按每單位固定金額計的不算。'], { source: 'calculated' }),
     cat('has_milestone_payment', 'pay', ['Has milestone payments', '有沒有里程碑金'], ['A payment that falls due when a development, approval, delivery or sales target is met.', '達成研發、核准、交付或銷售目標時要付的錢。']),
     cat('exclusivity', 'terms', ['Exclusivity', '專屬性'], ['Whether the licensor may license others within the agreed field and territory.', '在約定的範圍內，授權方能不能再授權給別人。']),
@@ -278,13 +312,13 @@ tbody tr.head th{background:var(--soft);font-weight:600}
     cat('is_rnd', 'terms', ['Includes R&D work', '是否含研發工作'], ['The contract itself sets out research or development work.', '合約本身約定了研究或開發工作。']),
     cat('contract_type', 'terms', ['Contract type', '合約類型'], ['Taken from the title. Collaborations, services and asset purchases can also contain a licence.', '依標題分類。合作、服務、資產買賣裡也可能有授權。']),
     cat('industry', 'terms', ['Industry', '產業'], ['The industry of the licensed technology, not of the company.', '看授權的技術，不是看公司。']),
-    num('contract_year', 'terms', ['Year signed', '簽約年份'], ['The sample is chosen by filing date. Older contracts appear only if they were filed again in these three years, so this is not a trend in licensing.', '樣本是依申報日收的，較早簽的合約只有近三年又被申報才會出現，所以不能當成授權市場的趨勢。'], v => String(Math.round(v)), years, { source: 'contract_date' }),
+    num('contract_year', 'terms', ['Year signed', '簽約年份'], ['The sample is chosen by filing date. Older contracts appear only if they were filed again in these three years, so this is not a trend in licensing.', '樣本是依申報日收的，較早簽的合約只有近三年又被申報才會出現，所以不能當成授權市場的趨勢。'], v => String(+v.toFixed(1)), years, { source: 'contract_date' }),
     cat('cross_border', 'party', ['Cross-border', '是否跨國'], ['Whether licensor and licensee are in different countries.', '授權方和被授權方是不是在不同國家。'], { source: 'same_country' }),
     cat('licensor_country', 'party', ['Licensor country', '授權方國家'], US),
     cat('licensee_country', 'party', ['Licensee country', '被授權方國家'], US),
     cat('prior_partner', 'party', ['Worked together before', '以前合作過'], ['"No" means that no earlier deal was seen in this database or mentioned in the contract.', '「沒看到」是指資料庫和合約裡都沒有，不代表從來沒合作。']),
-    num('licensor_prior_deals_count', 'party', ['Licensor, earlier deals', '授權方先前合約數'], FLOOR, plain, deals, { zeros: true }),
-    num('licensee_prior_deals_count', 'party', ['Licensee, earlier deals', '被授權方先前合約數'], FLOOR, plain, deals, { zeros: true }),
+    num('licensor_prior_deals_count', 'party', ['Licensor, earlier deals', '授權方先前合約數'], FLOOR, plain, deals),
+    num('licensee_prior_deals_count', 'party', ['Licensee, earlier deals', '被授權方先前合約數'], FLOOR, plain, deals),
     cat('filer_role', 'party', ['Role of the filing company', '申報公司的角色'], ['Which side of the licence the company that filed the contract is on.', '把合約送交 SEC 的公司是哪一方。']),
   ];
   const GROUPS = { pay: ['Payments', '付款'], terms: ['Terms and technology', '條款與技術'], party: ['Parties', '簽約雙方'] };
@@ -294,222 +328,295 @@ tbody tr.head th{background:var(--soft);font-weight:600}
   const SPLITS = ['exclusivity', 'tech_stage', 'cross_border', 'prior_partner', 'is_rnd', 'has_milestone_payment', 'exclusivity_scope', 'industry', 'contract_type', 'payment_mix', 'filer_role'];
   const PRESETS = [
     [['How often are the three payments combined?', '三種付款怎麼搭配？'], { f: 'payment_mix', pct: 1 }],
-    [['Pharma: do exclusive licences cost more?', '製藥：專屬授權比較貴嗎？'], { f: 'license_fee_usd', c: 'cdf', by: 'exclusivity', industry: 'pharma_biotech' }],
-    [['Pharma: do earlier partners agree lower milestones?', '製藥：合作過的里程碑金比較低嗎？'], { f: 'milestone_total_usd', c: 'cdf', by: 'prior_partner', industry: 'pharma_biotech' }],
+    [['Pharma: do exclusive licences cost more?', '製藥：專屬授權比較貴嗎？'], { f: 'license_fee_usd', c: 'box', by: 'exclusivity', industry: 'pharma_biotech' }],
+    [['Pharma: do earlier partners agree lower milestones?', '製藥：合作過的里程碑金比較低嗎？'], { f: 'milestone_total_usd', c: 'box', by: 'prior_partner', industry: 'pharma_biotech' }],
     [['How large are milestones next to the fee?', '里程碑金比授權費大多少？'], { v: 'two' }],
-    [['Royalty rates across industries', '各產業的權利金'], { c: 'box', by: 'industry', zero: 1 }],
+    [['Royalty rates across industries', '各產業的權利金'], { c: 'box', by: 'industry' }],
     [['Exclusive: is the territory narrower across borders?', '專屬授權：跨國時範圍比較小嗎？'], { f: 'exclusivity_scope', c: 'box', by: 'cross_border', exclusivity: 'exclusive' }],
     [['Pharma: R&D work and milestones', '製藥：研發工作與里程碑金'], { f: 'has_milestone_payment', c: 'box', by: 'is_rnd', industry: 'pharma_biotech' }],
   ];
 
+
   /* ---------- state, kept in the address so that a view can be shared ---------- */
-  const START = { v: 'one', f: 'royalty_max_pct', c: 'hist', by: '', x: 'license_fee_usd', y: 'milestone_total_usd', zero: 0, pct: 0, from: '', to: '', embed: 0 };
+  const START = { v: 'one', f: 'royalty_max_pct', c: 'hist', by: '', x: 'license_fee_usd', y: 'milestone_total_usd', free: 0, pct: 0, from: '', to: '', embed: 0 };
   FILTERS.forEach(id => { START[id] = ''; });
-  let state = { ...START }, picked = null, hits = [], table = null;
+  const PAGE = 100;
+  let state = { ...START }, picked = null, hits = [], sheets = [], omitted = [], open = false, back = 0;
+  function parse(hash) {
+    const out = { ...START };
+    new URLSearchParams(hash.replace(/^#/, '')).forEach((value, key) => { if (key in START) out[key] = typeof START[key] === 'number' ? Number(value) || 0 : value; });
+    ['f', 'x', 'y'].forEach(key => { if (!FIELD[out[key]]) out[key] = START[key]; });
+    if (!SPLITS.includes(out.by) || out.by === out.f) out.by = '';
+    if (!['one', 'two', 'tables'].includes(out.v)) out.v = 'one';
+    if (!['hist', 'cdf', 'box'].includes(out.c)) out.c = 'hist';
+    if (FIELD[out.f].kind === 'cat') out.c = out.by || out.c === 'box' ? 'box' : 'hist';
+    if (out.v === 'one' && out.c === 'box' && !out.by) out.by = out.f === 'exclusivity' ? 'cross_border' : 'exclusivity';
+    return out;
+  }
+  const query = from => { const out = new URLSearchParams(); Object.keys(START).forEach(key => { if (from[key] !== START[key]) out.set(key, from[key]); }); return out.toString(); };
+  const address = () => '#' + query(state) + (query(state) ? '&' : '') + 'lang=' + (lang ? 'zh' : 'en');
   function readAddress() {
-    state = { ...START };
-    new URLSearchParams(location.hash.slice(1)).forEach((value, key) => {
-      if (key === 'lang') lang = value === 'zh' ? 1 : 0;
-      else if (key in START) state[key] = typeof START[key] === 'number' ? Number(value) || 0 : value;
-    });
-    ['f', 'x', 'y'].forEach(key => { if (!FIELD[state[key]]) state[key] = START[key]; });
-    if (!SPLITS.includes(state.by)) state.by = '';
-    if (!['one', 'two', 'tables'].includes(state.v)) state.v = 'one';
+    const wanted = new URLSearchParams(location.hash.slice(1)).get('lang'); if (wanted) lang = wanted === 'zh' ? 1 : 0;
+    state = parse(location.hash);
   }
-  function address() {
-    const query = new URLSearchParams();
-    Object.keys(START).forEach(key => { if (state[key] !== START[key]) query.set(key, state[key]); });
-    query.set('lang', lang ? 'zh' : 'en');
-    return '#' + query;
-  }
-  const set = change => { Object.assign(state, change); picked = null; draw(); history.replaceState(null, '', address()); };
+  const set = change => { state = parse(query({ ...state, ...change })); picked = null; if (address() !== location.hash) history.pushState(null, '', address()); draw(); };
   const chosen = () => ROWS.filter(row => FILTERS.every(id => !state[id] || row[id] === state[id])
     && (!state.from || row.contract_year >= Number(state.from)) && (!state.to || row.contract_year <= Number(state.to)));
+  const PRESET = PRESETS.map(preset => query(parse(query({ ...START, ...preset[1] }))));
+  const presetOf = from => PRESET.indexOf(query({ ...from, embed: 0 }));
+  const filterText = from => FILTERS.filter(id => from[id]).map(id => word(id, from[id])).concat(from.from || from.to ? (from.from || '…') + '–' + (from.to || '…') : []).join(' · ');
+  const nameOf = from => { const preset = presetOf(from); return preset >= 0 ? PRESETS[preset][0][lang] : [from.v === 'tables' ? t('tables') : from.v === 'two' ? label(from.x) + ' × ' + label(from.y) : label(from.f), from.v === 'one' && from.by ? label(from.by) : '', from.v === 'one' && from.c === 'cdf' ? t('cdf') : '', filterText(from)].filter(Boolean).join(' · '); };
 
-  /* ---------- drawing ---------- */
-  const tag = (name, attributes, inside) => '<' + name + Object.entries(attributes).map(([k, v]) => ' ' + k + '="' + esc(v) + '"').join('') + (inside === undefined ? '/>' : '>' + inside + '</' + name + '>');
-  const text = (x, y, value, more) => tag('text', { x, y, 'font-size': 13, ...more }, esc(value));
-  const line = (x1, y1, x2, y2, stroke, width, more) => tag('line', { x1, y1, x2, y2, stroke, 'stroke-width': width, ...more });
-  const hit = (tip, rows, name) => { hits.push({ tip, rows, name: name || tip.split('\n')[0] }); return hits.length - 1; };
-  const svg = (height, inside, name) => '<svg viewBox="0 0 ' + W + ' ' + Math.round(height) + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(name) + '">' + inside + '</svg>';
-  const nice = max => { const unit = 10 ** Math.floor(Math.log10(max / 4 || 1)), step = [1, 2, 2.5, 5, 10].map(k => k * unit).find(k => max / k <= 5) || max, out = []; for (let v = 0; v < max + step * 0.999; v += step) out.push(+v.toFixed(6)); return out; };
-  const pctText = share => (share * 100).toFixed(share && share < 0.1 ? 1 : 0) + '%';
-  const column = (x, y, w, h, fill, i) => { if (h <= 0) return ''; const r = Math.min(4, h); return tag('path', { class: 'mark', 'data-i': i, fill, d: 'M' + x + ' ' + (y + h) + 'V' + (y + r) + 'q0 -' + r + ' 4 -' + r + 'h' + (w - 8) + 'q4 0 4 ' + r + 'V' + (y + h) + 'z' }); };
-  const bar = (x, y, w, h, fill, i) => tag('path', { class: 'mark', 'data-i': i, fill, d: w < 5 ? 'M' + x + ' ' + y + 'h' + Math.max(w, 1) + 'v' + h + 'h-' + Math.max(w, 1) + 'z' : 'M' + x + ' ' + y + 'h' + (w - 4) + 'q4 0 4 4v' + (h - 8) + 'q0 4 -4 4h-' + (w - 4) + 'z' });
+  /* Views saved in this browser only. */
+  const STORE = 'contract-explorer-views';
+  let views = [];
+  try { views = JSON.parse(localStorage.getItem(STORE) || '[]').filter(item => typeof item === 'string').slice(0, 20); } catch (error) { views = []; }
+  const keep = list => { views = list; try { localStorage.setItem(STORE, JSON.stringify(list)); } catch (error) { /* the row still works until the page closes */ } };
 
+  /* ---------- which rows count ---------- */
+  const positive = field => Boolean(field.free && !(state.free && state.v !== 'tables'));
+  const valued = (rows, field) => rows.filter(row => C.isNumber(row[field.id]) && !(positive(field) && row[field.id] === 0));
+  const split = (rows, by) => C.count(rows, by).items.map(item => ({ key: item.key, name: word(by, item.key), rows: rows.filter(row => row[by] === item.key) }));
+  /* The groups to draw, largest first. The others are named under the chart. */
+  function drawn(groups, limit, least) {
+    const order = [...groups].sort((a, b) => b.data.length - a.data.length), kept = order.filter(group => group.data.length >= least).slice(0, limit);
+    order.filter(group => !kept.includes(group)).forEach(group => omitted.push(group.name + ' (' + group.data.length + ')'));
+    return kept;
+  }
   /* A category keeps its colour when a filter changes the order of the groups. */
   const fixed = {};
   const colorOf = (field, key, i) => { const all = fixed[field] = fixed[field] || C.count(ROWS, field).items.map(item => item.key); return COLORS[all.length <= 5 ? all.indexOf(key) : i % 5]; };
-  const split = (rows, by, limit) => C.count(rows, by).items.slice(0, limit).map((item, i) => ({ key: item.key, name: word(by, item.key), color: colorOf(by, item.key, i), rows: rows.filter(row => row[by] === item.key) }));
-  const groupsOf = (rows, limit) => state.by ? split(rows, state.by, limit) : [{ key: '', name: t('every'), color: BLUE, rows }];
-  const valued = (rows, field) => rows.filter(row => C.isNumber(row[field.id]) && !(state.zero && row[field.id] === 0));
+  const lines = (rows, field) => state.by ? drawn(split(rows, state.by).map(group => ({ ...group, data: valued(group.rows, field) })), 5, 5).map((group, i) => ({ ...group, color: colorOf(state.by, group.key, i) })) : [{ key: '', name: t('every'), color: BLUE, data: valued(rows, field) }].filter(group => group.data.length);
+  /* The largest categories; the rest is added up as "Other", so that shares still add to 100%. */
+  function largest(items, limit) {
+    if (items.length <= limit) return items.map(item => ({ ...item, has: value => value === item.key }));
+    const rest = items.slice(limit - 1), keys = new Set(rest.map(item => item.key));
+    return items.slice(0, limit - 1).map(item => ({ ...item, has: value => value === item.key })).concat({ key: '', rest: rest.length, n: rest.reduce((sum, item) => sum + item.n, 0), has: value => keys.has(value) });
+  }
+  const called = (field, item) => item.rest ? t('rest') + ' (' + item.rest + ')' : word(field, item.key);
+
+  /* ---------- drawing ---------- */
+  const narrow = () => W < 600, counted_ = (name, n) => name + '　N=' + thousands(n), thousands = n => n.toLocaleString('en-US'), GREY = '#8a938e';
+  const tag = (name, attributes, inside) => '<' + name + Object.entries(attributes).map(([k, v]) => ' ' + k + '="' + esc(v) + '"').join('') + (inside === undefined ? '/>' : '>' + inside + '</' + name + '>');
+  const say_ = (key, n) => thousands(n) + ' ' + (!lang && n === 1 ? t(key).replace('contracts', 'contract') : t(key));
+  const text = (x, y, value, more) => tag('text', { x, y, 'font-size': 13, ...more }, esc(value));
+  /* True for a small group, and the chart then gets a note. */
+  let sparse = false;
+  const few = n => { if (n < 30) sparse = true; return n < 30; };
+  const reach = (words, most) => Math.min(most, 26 + Math.max(...words.map(word => [...word].reduce((sum, c) => sum + (c.charCodeAt(0) > 0x2e7f ? 13.2 : 7.3), 0))));
+  const line = (x1, y1, x2, y2, stroke, width, more) => tag('line', { x1, y1, x2, y2, stroke, 'stroke-width': width, ...more });
+  const hit = (tip, rows, name) => { hits.push({ tip, rows, name: name || tip.split('\n')[0] }); return hits.length - 1; };
+  const svg = (height, inside, name) => '<svg viewBox="0 0 ' + W + ' ' + Math.round(height) + '" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="' + esc(name) + '">' + inside + '</svg>';
+  const nice = max => { const unit = 10 ** Math.floor(Math.log10(max / 4 || 1)), step = [1, 2, 2.5, 5, 10].map(k => k * unit).find(k => max / k <= 5) || max, out = []; for (let v = 0; v < max + step * 0.999; v += step) out.push(+v.toFixed(6)); return out; };
+  const pctText = share => (share * 100).toFixed(share && share < 0.1 ? 1 : 0) + '%';
+  const thin = (ticks, room) => { const k = Math.max(1, Math.ceil(ticks.length * 50 / room)); return ticks.map((v, i) => i % k ? null : v).filter(v => v !== null); };
+  const column = (x, y, w, h, fill, i) => { if (h <= 0) return ''; const r = Math.min(4, h, w / 2); return tag('path', { class: 'mark', 'data-i': i, fill, d: 'M' + x + ' ' + (y + h) + 'V' + (y + r) + 'q0 -' + r + ' ' + r + ' -' + r + 'h' + (w - 2 * r) + 'q' + r + ' 0 ' + r + ' ' + r + 'V' + (y + h) + 'z' }); };
+  const bar = (x, y, w, h, fill, i) => tag('path', { class: 'mark', 'data-i': i, fill, d: w < 5 ? 'M' + x + ' ' + y + 'h' + Math.max(w, 1) + 'v' + h + 'h-' + Math.max(w, 1) + 'z' : 'M' + x + ' ' + y + 'h' + (w - 4) + 'q4 0 4 4v' + (h - 8) + 'q0 4 -4 4h-' + (w - 4) + 'z' });
+  const area = (x, y, width, height, i) => tag('rect', { x, y, width, height, fill: 'transparent', 'data-i': i });
 
   function histogram(rows, field) {
-    const groups = groupsOf(rows, 5).map(group => ({ ...group, data: valued(group.rows, field) })).filter(group => group.data.length);
+    const groups = lines(rows, field);
     if (!groups.length) return '';
-    const many = groups.length > 1, bins = field.bins.filter(bin => !(state.zero && bin.zero)), share = state.pct || many;
-    const left = 56, step = (W - left - 10) / bins.length, plot = many ? 118 : 290, top = many ? 30 : 24;
+    const many = Boolean(state.by), bins = field.bins.filter(bin => !(positive(field) && bin.zero)), share = state.pct || many;
+    const left = narrow() ? 42 : 56, step = (W - left - 10) / bins.length, plot = many ? groups.length > 2 ? 112 : 98 : 280, top = many ? 30 : 24;
     const cells = groups.map(group => bins.map(bin => group.data.filter(row => bin.test(row[field.id]))));
     const size = (list, g) => share ? list.length / groups[g].data.length : list.length;
     const high = Math.max(...cells.flatMap((list, g) => list.map(cell => size(cell, g))));
     const ticks = nice(share ? high * 100 : high).map(v => share ? v / 100 : v), peak = ticks[ticks.length - 1];
     let out = '', y = 0;
+    groups.forEach(group => few(group.data.length));
     groups.forEach((group, g) => {
       const base = y + top + plot, best = Math.max(...cells[g].map(cell => cell.length));
-      if (many) out += tag('rect', { x: left, y: y + 9, width: 11, height: 11, rx: 3, fill: group.color }) + text(left + 17, y + 19, group.name + '　N=' + group.data.length.toLocaleString(), { 'font-weight': 600 });
-      (many ? [ticks[0], peak] : ticks).forEach(v => { const at = base - plot * v / peak; out += line(left, at, W - 8, at, v ? '#e7e7e7' : '#c2c2c2', 1) + text(left - 8, at + 4, share ? pctText(v) : v.toLocaleString(), { 'text-anchor': 'end', class: 'dim' }); });
+      if (many) out += tag('rect', { x: left, y: y + 9, width: 11, height: 11, rx: 3, fill: group.color }) + text(left + 17, y + 19, group.name + '　N=' + thousands(group.data.length), { 'font-weight': 600 });
+      (many ? [ticks[0], peak] : ticks).forEach(v => { const at = base - plot * v / peak; out += line(left, at, W - 8, at, v ? '#e7e7e7' : '#c2c2c2', 1) + text(left - 8, at + 4, share ? pctText(v) : thousands(v), { 'text-anchor': 'end', class: 'dim' }); });
       cells[g].forEach((cell, b) => {
         const tall = plot * size(cell, g) / peak, wide = Math.min(step - 3, 58), x = left + b * step + (step - wide) / 2, part = pctText(cell.length / group.data.length);
-        const i = hit((many ? group.name + '\n' : '') + bins[b].label + '\n' + cell.length.toLocaleString() + ' ' + t('contracts') + ' · ' + part, cell, label(field.id) + ' ' + bins[b].label + (many ? ' · ' + group.name : ''));
-        out += tag('rect', { x: left + b * step, y: base - plot, width: step, height: plot, fill: 'transparent', 'data-i': i }) + column(x, base - tall, wide, tall, group.color, i);
-        if (many ? cell.length === best : cell.length) out += text(x + wide / 2, base - tall - 6, share ? part : cell.length.toLocaleString(), { 'text-anchor': 'middle', 'font-size': 12 });
+        const i = hit((many ? group.name + '\n' : '') + bins[b].label + '\n' + say_('contracts', cell.length) + ' · ' + part, cell, label(field.id) + ' ' + bins[b].label + (many ? ' · ' + group.name : ''));
+        out += area(left + b * step, base - plot, step, plot, i) + column(x, base - tall, wide, tall, group.color, i);
+        if (many ? cell.length === best : cell.length) out += text(x + wide / 2, base - tall - 6, share ? part : thousands(cell.length), { 'text-anchor': 'middle', 'font-size': step < 30 ? 11 : 13 });
       });
       y = base + (many ? 10 : 0);
     });
-    const slant = bins.some(bin => bin.label.length * 7 > step);
-    bins.forEach((bin, b) => { const x = left + b * step + step / 2; out += slant ? text(x + 6, y + 18, bin.label, { 'text-anchor': 'end', class: 'dim', 'font-size': 12, transform: 'rotate(-32 ' + (x + 6) + ' ' + (y + 18) + ')' }) : text(x, y + 20, bin.label, { 'text-anchor': 'middle', class: 'dim', 'font-size': 12 }); });
-    return svg(y + (slant ? 66 : 32), out, label(field.id));
+    const slant = narrow() && bins.some(bin => bin.label.length * 7.5 > step), heads = bins.map(bin => bin.label.length * 7.5 > step - 4 && bin.label.includes('–') ? [bin.label.split('–')[0] + '–', bin.label.split('–')[1]] : [bin.label]), deep = Math.max(...heads.map(list => list.length));
+    bins.forEach((bin, b) => { const x = left + b * step + step / 2; out += slant ? text(x + 6, y + 16, bin.label, { 'text-anchor': 'end', class: 'dim', 'font-size': 12, transform: 'rotate(-58 ' + (x + 6) + ' ' + (y + 16) + ')' }) : heads[b].map((words, k) => text(x, y + 20 + 16 * k, words, { 'text-anchor': 'middle', class: 'dim' })).join(''); });
+    return svg(y + (slant ? 86 : 16 + 16 * deep), out, label(field.id));
   }
 
-  const scale = (field, low, high, a, b) => field.log ? v => a + (b - a) * (Math.log10(Math.max(v, low)) - Math.log10(low)) / (Math.log10(high) - Math.log10(low)) : v => a + (b - a) * (Math.min(Math.max(v, low), high) - low) / (high - low || 1);
-  function axis(field, values) {
-    const sorted = [...values].sort((a, b) => a - b), ticks = [];
+  const scale = (field, low, high, a, b) => field.log ? v => a + (b - a) * (Math.log10(v) - Math.log10(low)) / (Math.log10(high) - Math.log10(low)) : v => a + (b - a) * (v - low) / (high - low || 1);
+  /* The scale always covers min to max. */
+  function axis(field, min, max) {
+    const ticks = [];
     if (field.log) {
-      const low = 10 ** Math.floor(Math.log10(Math.max(C.quantile(sorted, 0.005), 1e-2))), high = Math.max(10 ** Math.ceil(Math.log10(sorted[sorted.length - 1]) - 1e-9), low * 10);
+      const low = 10 ** Math.floor(Math.log10(min) + 1e-9), high = Math.max(10 ** Math.ceil(Math.log10(max) - 1e-9), low * 10);
       for (let v = low; v <= high * 1.01; v *= 10) ticks.push(v);
       return { low, high, ticks };
     }
-    if (field.id === 'contract_year') { const low = Math.min(Math.max(sorted[0], 2010), last - 1); for (let v = low; v <= last; v += 2) ticks.push(v); return { low, high: last, ticks }; }
-    const even = nice(C.quantile(sorted, 0.99) || 1);
+    if (field.id === 'contract_year') { const step = Math.max(1, Math.ceil((max - min) / 10)), low = Math.floor(min); for (let v = low; v < max + step; v += step) ticks.push(v); return { low, high: Math.max(ticks[ticks.length - 1], low + 1), ticks }; }
+    const even = nice(max || 1);
     return { low: 0, high: even[even.length - 1], ticks: even };
   }
 
   let curves = null;
   function cumulative(rows, field) {
-    const groups = groupsOf(rows, 5).map(group => ({ ...group, data: valued(group.rows, field) })).filter(group => group.data.length >= 5);
+    const groups = lines(rows, field);
     if (!groups.length) return '';
-    const a = 56, b = W - 24, top = 14, bottom = 344, ax = axis(field, groups.flatMap(group => group.data.map(row => row[field.id]))), X = scale(field, ax.low, ax.high, a, b), Y = p => bottom - (bottom - top) * p;
+    groups.forEach(group => { group.values = group.data.map(row => row[field.id]).sort((p, q) => p - q); });
+    const a = narrow() ? 42 : 56, b = W - 24, top = 14, bottom = 300, ax = axis(field, Math.min(...groups.map(group => group.values[0])), Math.max(...groups.map(group => group.values[group.values.length - 1]))), X = scale(field, ax.low, ax.high, a, b), Y = p => bottom - (bottom - top) * p;
     let out = '';
     [0, 0.25, 0.5, 0.75, 1].forEach(p => { out += line(a, Y(p), b, Y(p), p ? '#e7e7e7' : '#c2c2c2', 1) + text(a - 8, Y(p) + 4, pctText(p), { 'text-anchor': 'end', class: 'dim' }); });
-    ax.ticks.forEach(v => { out += line(X(v), bottom, X(v), bottom + 5, '#c2c2c2', 1) + text(X(v), bottom + 21, field.show(v), { 'text-anchor': 'middle', class: 'dim' }); });
-    out += line(a, Y(0.5), b, Y(0.5), '#666666', 1.5, { 'stroke-dasharray': '6 4' }) + text(a + 6, Y(0.5) - 6, t('median') + ' 50%');
+    thin(ax.ticks, b - a).forEach(v => { out += line(X(v), bottom, X(v), bottom + 5, '#c2c2c2', 1) + text(X(v), bottom + 21, field.show(v), { 'text-anchor': 'middle', class: 'dim' }); });
+    out += line(a, Y(0.5), b, Y(0.5), '#666666', 1.5, { 'stroke-dasharray': '6 4' }) + text(a + 6, Y(0.5) - 6, t('median'));
     groups.forEach(group => {
-      const values = group.data.map(row => row[field.id]).sort((p, q) => p - q);
-      group.values = values;
       let path = 'M' + a + ' ' + bottom;
-      values.forEach((v, i) => { if (values[i + 1] !== v) path += 'H' + X(v).toFixed(1) + 'V' + Y((i + 1) / values.length).toFixed(1); });
+      group.values.forEach((v, i) => { if (group.values[i + 1] !== v) path += 'H' + X(v).toFixed(1) + 'V' + Y((i + 1) / group.values.length).toFixed(1); });
       out += tag('path', { d: path + 'H' + b, fill: 'none', stroke: group.color, 'stroke-width': 2, 'stroke-linejoin': 'round' });
     });
-    groups.forEach(group => { const middle = C.quantile(group.values, 0.5); out += tag('circle', { cx: X(middle), cy: Y(0.5), r: 5, fill: group.color, stroke: '#fff', 'stroke-width': 2, 'data-i': hit(group.name + '\n' + t('median') + ' ' + field.show(middle) + '\nN=' + group.values.length, group.data, group.name) }); });
+    [...groups].sort((p, q) => C.quantile(p.values, 0.5) - C.quantile(q.values, 0.5)).forEach((group, g) => {
+      const middle = C.quantile(group.values, 0.5), x = X(middle), up = g % 2 === 0, words = field.show(middle);
+      out += tag('circle', { cx: x, cy: Y(0.5), r: 6, fill: group.color, stroke: '#fff', 'stroke-width': 2, class: 'mark', 'data-i': hit(group.name + '\n' + t('median') + ' ' + words + '\nN=' + thousands(group.values.length), group.data, group.name) })
+        + tag('text', { x: up ? x - 9 : x + 9, y: Y(0.5) + (up ? -11 : 22), 'font-size': 14, 'font-weight': 600, 'text-anchor': up && x > a + 130 ? 'end' : 'start', style: 'paint-order:stroke;stroke:#fff;stroke-width:4px' }, words);
+    });
     out += '<g id="cross" visibility="hidden">' + line(0, top, 0, bottom, '#666666', 1) + '</g>';
     curves = { groups, field, a, b, low: ax.low, high: ax.high };
     return svg(bottom + 34, out, label(field.id));
   }
 
   function boxes(rows, field, by) {
-    const groups = split(rows, by, 15).map(group => ({ ...group, data: valued(group.rows, field) })).filter(group => group.data.length >= 5);
+    const groups = drawn(split(rows, by).map(group => ({ ...group, data: valued(group.rows, field) })), 15, 5);
     if (!groups.length) return '';
-    const all = { name: t('every'), data: valued(rows, field), whole: true };
-    const a = 250, b = W - 96, high = 34, ax = axis(field, all.data.map(row => row[field.id])), X = scale(field, ax.low, ax.high, a, b), end = 30 + high * (groups.length + 1);
-    let out = '';
-    ax.ticks.forEach(v => { out += line(X(v), 22, X(v), end, '#e7e7e7', 1) + text(X(v), 14, field.show(v), { 'text-anchor': 'middle', class: 'dim' }); });
-    out += text(W - 6, 14, t('median'), { 'text-anchor': 'end', class: 'dim' });
-    [all, ...groups].forEach((group, g) => {
-      const s = C.describe(group.data, field.id), y = 30 + high * g + high / 2, color = group.whole ? '#666666' : BLUE;
-      const i = hit(group.name + '\nN=' + s.n + '\n' + t('median') + ' ' + field.show(s.median) + '\nP25–P75 ' + field.show(s.p25) + ' – ' + field.show(s.p75), group.data, group.name);
-      out += tag('rect', { x: 0, y: y - high / 2, width: W, height: high, fill: 'transparent', 'data-i': i }) + text(a - 14, y + 4, group.name + '　N=' + s.n.toLocaleString(), { 'text-anchor': 'end', 'font-weight': group.whole ? 600 : 400 })
-        + line(X(s.p10), y, X(s.p90), y, color, 2, { opacity: 0.45 }) + line(X(s.p25), y, X(s.p75), y, color, 10, { opacity: 0.4, 'stroke-linecap': 'round' })
-        + tag('circle', { cx: X(s.median), cy: y, r: 6, fill: color, stroke: '#fff', 'stroke-width': 2, class: 'mark', 'data-i': i }) + text(W - 6, y + 4, field.show(s.median), { 'text-anchor': 'end', 'font-weight': 600 });
+    const list = [{ name: t('every'), data: valued(rows, field), whole: true }, ...groups].map(group => ({ ...group, s: C.describe(group.data, field.id) }));
+    const small = narrow(), pair = groups.length === 2, a = small ? 12 : reach(list.map(group => counted_(group.name, group.data.length)), 300), b = W - (small ? 62 : 84), high = small ? 50 : list.length <= 3 ? 54 : 36, start = small ? 80 : 58, ax = axis(field, Math.min(...list.map(group => group.s.p10)), Math.max(...list.map(group => group.s.p90))), X = scale(field, ax.low, ax.high, a, b), end = start + high * list.length;
+    let out = '', x = small ? 6 : list.some(group => group.s.n < 30) ? 60 : a - 6;
+    [[t('median'), at => tag('circle', { cx: at + 12, cy: 12, r: 6, fill: '#666666' })], [t('half'), at => line(at + 5, 12, at + 23, 12, '#666666', 10, { opacity: 0.4, 'stroke-linecap': 'round' })], [t('tails'), at => line(at, 12, at + 28, 12, '#666666', 2, { opacity: 0.45 })], ...(!pair && list.some(group => group.s.n < 30) ? [[t('under30'), at => tag('circle', { cx: at + 12, cy: 12, r: 5, fill: '#fff', stroke: GREY, 'stroke-width': 2.5 })]] : [])].forEach(([name, glyph], k) => {
+      if (small && k === 2) x = 6;
+      const drop = small && k > 1 ? 20 : 0;
+      out += '<g transform="translate(0 ' + drop + ')">' + glyph(x) + text(x + 34, 16, name, { class: 'dim' }) + '</g>'; x += 52 + [...name].reduce((sum, c) => sum + (c.charCodeAt(0) > 0x2e7f ? 13 : 6.7), 0);
     });
-    return svg(end + 6, out, label(field.id));
+    thin(ax.ticks, b - a).forEach(v => { out += line(X(v), start - 4, X(v), end, '#e7e7e7', 1) + text(X(v), start - 11, field.show(v), { 'text-anchor': 'middle', class: 'dim' }); });
+    out += text(W - 4, start - 11, t('median'), { 'text-anchor': 'end', class: 'dim' });
+    list.forEach((group, g) => {
+      const s = group.s, y = start + high * g + (small ? 34 : high / 2), rare = few(s.n), hollow = rare && !group.whole && !pair, color = group.whole ? '#55605a' : pair ? colorOf(by, group.key, g - 1) : rare ? GREY : BLUE;
+      const i = hit(group.name + '\nN=' + thousands(s.n) + '\n' + t('median') + ' ' + field.show(s.median) + '\nP25–P75 ' + field.show(s.p25) + ' – ' + field.show(s.p75) + '\nP10–P90 ' + field.show(s.p10) + ' – ' + field.show(s.p90), group.data, group.name);
+      const name = group.name + '　N=' + thousands(s.n);
+      out += area(0, start + high * g, W, high, i) + (small ? text(4, y - 15, name, { 'font-weight': group.whole ? 600 : 400 }) : text(a - 16, y + 4, name, { 'text-anchor': 'end', 'font-weight': group.whole ? 600 : 400 }))
+        + line(X(s.p10), y, X(s.p90), y, color, 2, { opacity: 0.45 }) + line(X(s.p25), y, X(s.p75), y, color, 10, { opacity: 0.4, 'stroke-linecap': 'round' })
+        + tag('circle', { cx: X(s.median), cy: y, r: hollow ? 5.5 : 6.5, fill: hollow ? '#fff' : color, stroke: hollow ? color : '#fff', 'stroke-width': hollow ? 2.5 : 2, class: 'mark', 'data-i': i }) + text(W - 4, y + 5, field.show(s.median), { 'text-anchor': 'end', 'font-weight': 600, 'font-size': 15 });
+    });
+    return svg(end + 4, out, label(field.id));
   }
 
   function categoryBars(rows, field) {
-    const counted = C.count(rows, field.id), items = counted.items.slice(0, 20);
+    const counted = C.count(rows, field.id), items = largest(counted.items, 20);
     if (!items.length) return '';
-    const a = 250, peak = items[0].n, high = 30;
+    const small = narrow(), a = small ? 2 : reach(items.map(item => called(field.id, item)), 250), peak = Math.max(...items.map(item => item.n)), high = small ? 46 : 30;
     let out = '';
     items.forEach((item, k) => {
-      const y = k * high + 6, wide = (W - a - 70) * item.n / peak, part = pctText(item.n / counted.n), name = word(field.id, item.key);
-      const i = hit(name + '\n' + item.n.toLocaleString() + ' ' + t('contracts') + ' · ' + part, rows.filter(row => row[field.id] === item.key), label(field.id) + ' · ' + name);
-      out += tag('rect', { x: 0, y: y - 4, width: W, height: high, fill: 'transparent', 'data-i': i }) + text(a - 12, y + 15, name, { 'text-anchor': 'end' }) + bar(a, y, wide, 20, BLUE, i) + text(a + wide + 8, y + 15, state.pct ? part : item.n.toLocaleString());
+      const y = k * high + (small ? 22 : 6), wide = (W - a - 70) * item.n / peak, part = pctText(item.n / counted.n), name = called(field.id, item);
+      const i = hit(name + '\n' + say_('contracts', item.n) + ' · ' + part, rows.filter(row => item.has(row[field.id])), label(field.id) + ' · ' + name);
+      out += area(0, k * high + 2, W, high, i) + (small ? text(2, y - 6, name) : text(a - 12, y + 15, name, { 'text-anchor': 'end' })) + bar(a, y, wide, 20, item.rest ? GREY : BLUE, i) + text(a + wide + 8, y + 15, state.pct ? part : thousands(item.n), { 'font-weight': 600 });
     });
     return svg(items.length * high + 10, line(a, 0, a, items.length * high + 4, '#c2c2c2', 1) + out, label(field.id));
   }
 
+  const known = (rows, by, field) => split(rows, by).map(group => ({ ...group, data: group.rows.filter(row => !C.isBlank(row[field.id])) }));
   function stacked(rows, field, by) {
-    const parts = C.count(rows, field.id).items.slice(0, 5), groups = split(rows, by, 15).map(group => ({ ...group, data: group.rows.filter(row => !C.isBlank(row[field.id])) })).filter(group => group.data.length >= 5);
+    const parts = C.count(rows, field.id).items, groups = drawn(known(rows, by, field), 15, 5);
     if (!groups.length) return { svg: '', legend: [] };
-    const a = 250, wide = W - a - 8, high = 40; let out = '';
+    const small = narrow(), a = small ? 2 : reach(groups.map(group => counted_(group.name, group.data.length)), 290), wide = W - a - 8, high = small ? 62 : 44; let out = '';
     groups.forEach((group, g) => {
-      let x = a; const y = g * high + 6;
-      out += text(a - 12, y + 19, group.name + '　N=' + group.data.length.toLocaleString(), { 'text-anchor': 'end' });
+      few(group.data.length); let x = a; const y = g * high + (small ? 24 : 6), name = group.name + '　N=' + thousands(group.data.length);
+      out += small ? text(2, y - 7, name) : text(a - 12, y + 21, name, { 'text-anchor': 'end' });
       parts.forEach((part, p) => {
         const list = group.data.filter(row => row[field.id] === part.key), w = wide * list.length / group.data.length;
         if (!list.length) return;
-        const name = word(field.id, part.key), share = pctText(list.length / group.data.length), i = hit(group.name + '\n' + name + ' ' + share + '\n' + list.length + ' ' + t('contracts'), list, group.name + ' · ' + name);
-        out += tag('rect', { x: x + 1, y, width: Math.max(w - 2, 1), height: 28, rx: 4, fill: colorOf(field.id, part.key, p), class: 'mark', 'data-i': i });
-        if (w > 44) out += tag('text', { x: x + 9, y: y + 19, 'font-size': 13, 'font-weight': 600, style: 'fill:' + (colorOf(field.id, part.key, p) === BLUE ? '#fff' : '#0b0b0b'), 'pointer-events': 'none' }, share);
+        const shown = word(field.id, part.key), share = pctText(list.length / group.data.length), i = hit(group.name + '\n' + shown + ' ' + share + '\n' + say_('contracts', list.length), list, group.name + ' · ' + shown);
+        out += tag('rect', { x: x + 1, y, width: Math.max(w - 2, 1), height: 32, rx: 4, fill: colorOf(field.id, part.key, p), class: 'mark', 'data-i': i });
+        if (w > 44) out += tag('text', { x: x + 9, y: y + 21, 'font-size': 14, 'font-weight': 600, style: 'fill:' + (colorOf(field.id, part.key, p) === BLUE ? '#fff' : '#0b0b0b'), 'pointer-events': 'none' }, share);
         x += w;
       });
     });
     return { svg: svg(groups.length * high + 6, out, label(field.id)), legend: parts.map((part, p) => ({ name: word(field.id, part.key), color: colorOf(field.id, part.key, p) })) };
   }
 
+  /* Words on several level lines instead of slanted text. */
+  function wrap(words, width) {
+    const size = part => [...part].reduce((sum, c) => sum + (c.charCodeAt(0) > 0x2e7f ? 12.4 : 6.6), 0), out = [''];
+    (words.match(/[\x21-\x7e]+|[^\x00-\x7f]/g) || []).forEach(part => { const now = out[out.length - 1], next = now + (now && /^[\x21-\x7e]/.test(part) ? ' ' : '') + part; if (now && size(next) > width) out.push(part); else out[out.length - 1] = next; });
+    return out;
+  }
   const BLUES = ['#ffffff', '#e6f1fe', '#cce3fd', '#b6d5f8', '#9dc8f7', '#84b9f3', '#6aabf1', '#519ced', '#338ced', '#257de0', '#2370cd'];
   function heat(rows, across, down) {
-    const cols = C.count(rows, across.id).items.slice(0, 8), lines = split(rows, down.id, 15).map(group => ({ ...group, data: group.rows.filter(row => !C.isBlank(row[across.id])) })).filter(group => group.data.length);
-    if (!cols.length || !lines.length) return '';
-    const a = 230, tilt = cols.length > 4, w = (W - a) / cols.length, h = 32, top = tilt ? 96 : 30; let out = '';
-    cols.forEach((col, c) => { const x = a + c * w + w / 2; out += text(x, top - 8, word(across.id, col.key), tilt ? { class: 'dim', 'font-size': 12, 'text-anchor': 'end', transform: 'rotate(28 ' + x + ' ' + (top - 8) + ')' } : { class: 'dim', 'font-size': 12, 'text-anchor': 'middle' }); });
-    lines.forEach((group, g) => {
-      const y = top + g * h;
-      out += text(a - 12, y + 20, group.name + '　N=' + group.data.length.toLocaleString(), { 'text-anchor': 'end' });
+    const both = rows.filter(row => !C.isBlank(row[across.id]) && !C.isBlank(row[down.id])), cols = largest(C.count(both, across.id).items, 8), downs = largest(C.count(both, down.id).items, 15);
+    if (!both.length) return '';
+    const small = narrow(), a = small ? 2 : reach(downs.map(item => counted_(called(down.id, item), 1000)), 290), w = (W - a - (small ? 34 : 2)) / cols.length, h = small ? 54 : 36, heads = cols.map(col => wrap(called(across.id, col), w - 6)), top = small ? 104 : 12 + 16 * Math.max(...heads.map(list => list.length)); let out = '';
+    cols.forEach((col, c) => { const x = a + c * w + w / 2; out += small ? text(x, top - 8, called(across.id, col), { class: 'dim', 'font-size': 12, transform: 'rotate(-62 ' + x + ' ' + (top - 8) + ')' }) : heads[c].map((words, k) => text(x, top - 7 - 15 * (heads[c].length - 1 - k), words, { class: 'dim', 'font-size': 12, 'text-anchor': 'middle' })).join(''); });
+    downs.forEach((item, g) => {
+      few(both.filter(row => item.has(row[down.id])).length); const data = both.filter(row => item.has(row[down.id])), shown = called(down.id, item), y = top + g * h + (small ? 22 : 0), name = shown + '　N=' + thousands(data.length);
+      out += small ? text(2, y - 5, name) : text(a - 12, y + 21, name, { 'text-anchor': 'end' });
       cols.forEach((col, c) => {
-        const list = group.data.filter(row => row[across.id] === col.key), share = list.length / group.data.length, name = word(across.id, col.key);
-        const i = hit(group.name + ' × ' + name + '\n' + pctText(share) + ' · ' + list.length + ' ' + t('contracts'), list, group.name + ' × ' + name);
-        out += tag('rect', { x: a + c * w + 1, y: y + 1, width: w - 2, height: h - 2, rx: 3, fill: BLUES[Math.round(share * 10)], class: 'mark', 'data-i': i }) + tag('text', { x: a + c * w + w / 2, y: y + 20, 'text-anchor': 'middle', 'font-size': 13, style: 'fill:' + (share > 0.84 ? '#fff' : '#191919'), 'pointer-events': 'none' }, pctText(share));
+        const list = data.filter(row => col.has(row[across.id])), share = list.length / data.length, title = shown + ' × ' + called(across.id, col);
+        const i = hit(title + '\n' + pctText(share) + ' · ' + say_('contracts', list.length), list, title);
+        out += tag('rect', { x: a + c * w + 1, y: y + 1, width: w - 2, height: 32, rx: 3, fill: BLUES[Math.round(share * 10)], class: 'mark', 'data-i': i }) + tag('text', { x: a + c * w + w / 2, y: y + 21, 'text-anchor': 'middle', 'font-size': small ? 11 : 13, style: 'fill:' + (share > 0.84 ? '#fff' : '#191919'), 'pointer-events': 'none' }, pctText(share));
       });
     });
-    return svg(top + lines.length * h + 6, out, label(down.id) + ' × ' + label(across.id));
+    return svg(top + downs.length * h + 6, out, label(down.id) + ' × ' + label(across.id));
   }
 
+  /* Contracts with the same two values share one dot. Values beyond a linear scale stand in a grey strip. */
   function scatter(rows, fx, fy) {
-    const data = rows.filter(row => C.isNumber(row[fx.id]) && C.isNumber(row[fy.id]) && (!fx.log || row[fx.id] > 0) && (!fy.log || row[fy.id] > 0));
-    if (data.length < 3) return { svg: '' };
-    const a = 74, b = W - 16, top = 14, bottom = 440, ax = axis(fx, data.map(row => row[fx.id])), ay = axis(fy, data.map(row => row[fy.id]));
-    const X = scale(fx, ax.low, ax.high, a, b), Y = scale(fy, ay.low, ay.high, bottom, top), both = fx.show === dollars && fy.show === dollars; let out = '';
+    const data = valued(valued(rows, fx), fy).filter(row => (!fx.log || row[fx.id] > 0) && (!fy.log || row[fy.id] > 0));
+    if (data.length < 3) return { data, svg: '' };
+    const range = field => {
+      const sorted = data.map(row => row[field.id]).sort((p, q) => p - q), max = sorted[sorted.length - 1];
+      const whole = axis(field, sorted[0], max); if (field.log || field.id === 'contract_year') return { ...whole, over: 0 };
+      const cut = axis(field, 0, C.quantile(sorted, 0.99)); return cut.high * 1.5 < max ? { ...cut, over: sorted.filter(v => v > cut.high).length } : { ...whole, over: 0 };
+    };
+    const ax = range(fx), ay = range(fy), a = narrow() ? 62 : 78, right = W - 30, first = 12, b = ax.over ? right - 72 : right, top = ay.over ? first + 40 : first, bottom = 325;
+    const inX = scale(fx, ax.low, ax.high, a, b), inY = scale(fy, ay.low, ay.high, bottom, top), X = v => ax.over && v > ax.high ? b + 42 : inX(v), Y = v => ay.over && v > ay.high ? first + 14 : inY(v), amounts = fx.show === dollars && fy.show === dollars && fx !== fy; let out = '';
+    if (ax.over) out += tag('rect', { x: b + 10, y: first, width: right - b - 10, height: bottom - first, fill: '#f1f3f0' }) + text(b + 42, bottom + 20, '>' + fx.show(ax.high) + ' (' + ax.over + ')', { 'text-anchor': 'middle', class: 'dim' });
+    if (ay.over) out += tag('rect', { x: a, y: first, width: right - a, height: 28, fill: '#f1f3f0' }) + text(a - 8, first + 12, '>' + fy.show(ay.high), { 'text-anchor': 'end', class: 'dim' }) + text(a - 8, first + 26, '(' + ay.over + ')', { 'text-anchor': 'end', class: 'dim' });
     ay.ticks.forEach(v => { out += line(a, Y(v), b, Y(v), '#e7e7e7', 1) + text(a - 8, Y(v) + 4, fy.show(v), { 'text-anchor': 'end', class: 'dim' }); });
-    ax.ticks.forEach(v => { out += line(X(v), top, X(v), bottom, '#e7e7e7', 1) + text(X(v), bottom + 20, fx.show(v), { 'text-anchor': 'middle', class: 'dim' }); });
-    data.forEach(row => { out += tag('circle', { cx: X(row[fx.id]).toFixed(1), cy: Y(row[fy.id]).toFixed(1), r: 4.5, fill: BLUE, 'fill-opacity': 0.42, stroke: '#fff', 'stroke-width': 0.8, class: 'mark', 'data-i': hit(row.title.slice(0, 80) + '\n' + row.licensor + ' → ' + row.licensee + '\n' + label(fx.id) + ' ' + fx.show(row[fx.id]) + '\n' + label(fy.id) + ' ' + fy.show(row[fy.id]), [row], row.title) }); });
-    if (both) { const low = Math.max(ax.low, ay.low), high = Math.min(ax.high, ay.high); out += line(X(low), Y(low), X(high), Y(high), '#666666', 1.5, { 'stroke-dasharray': '6 4' }) + text(X(high) - 10, Y(high) + 26, t('equal'), { 'text-anchor': 'end' }); }
-    out += text((a + b) / 2, bottom + 42, label(fx.id), { 'text-anchor': 'middle' }) + text(16, (top + bottom) / 2, label(fy.id), { 'text-anchor': 'middle', transform: 'rotate(-90 16 ' + (top + bottom) / 2 + ')' });
-    return { svg: svg(bottom + 52, out, label(fx.id) + ' × ' + label(fy.id)), n: data.length, rho: C.spearman(data.map(row => [row[fx.id], row[fy.id]])) };
+    thin(ax.ticks, b - a).forEach(v => { out += line(X(v), top, X(v), bottom, '#e7e7e7', 1) + (ax.over && v === ax.high ? '' : text(X(v), bottom + 20, fx.show(v), { 'text-anchor': 'middle', class: 'dim' })); });
+    if (amounts) { const low = Math.max(ax.low, ay.low), high = Math.min(ax.high, ay.high); out += line(X(low), Y(low), X(high), Y(high), '#666666', 1.5, { 'stroke-dasharray': '6 4' }) + text(X(low) + (X(high) - X(low)) * 0.24 + 26, Y(low) + (Y(high) - Y(low)) * 0.24 + 14, t('equal'), { style: 'paint-order:stroke;stroke:#fff;stroke-width:4px' }); }
+    const spots = new Map(); data.forEach(row => { const key = row[fx.id] + '|' + row[fy.id]; if (spots.has(key)) spots.get(key).push(row); else spots.set(key, [row]); });
+    [...spots.values()].sort((p, q) => p[0][fx.id] - q[0][fx.id] || p[0][fy.id] - q[0][fy.id]).forEach(list => {
+      const row = list[0], place = label(fx.id) + ' ' + fx.show(row[fx.id]) + '\n' + label(fy.id) + ' ' + fy.show(row[fy.id]), one = list.length === 1;
+      out += tag('circle', { cx: X(row[fx.id]).toFixed(1), cy: Y(row[fy.id]).toFixed(1), r: Math.min(4.5 + Math.sqrt(list.length - 1), 12).toFixed(1), fill: BLUE, 'fill-opacity': one ? 0.42 : 0.75, stroke: '#fff', 'stroke-width': 0.8, class: 'mark', 'data-i': hit((one ? row.title.slice(0, 80) + '\n' + row.licensor + ' → ' + row.licensee : say_('contracts', list.length)) + '\n' + place, list, one ? row.title : place.replace('\n', ' · ')) });
+    });
+    out += text((a + b) / 2, bottom + 40, label(fx.id), { 'text-anchor': 'middle' }) + text(14, (top + bottom) / 2, label(fy.id), { 'text-anchor': 'middle', transform: 'rotate(-90 14 ' + (top + bottom) / 2 + ')' });
+    return { data, svg: svg(bottom + 48, out, label(fx.id) + ' × ' + label(fy.id)), n: data.length, rho: C.spearman(data.map(row => [row[fx.id], row[fy.id]])), amounts, strip: ax.over + ay.over, ratio: C.quantile(data.map(row => row.milestone_to_fee).filter(C.isNumber).sort((p, q) => p - q), 0.5) };
   }
 
   /* ---------- tables ---------- */
-  const tableHtml = (head, rows) => '<div class="scroll"><table><thead><tr>' + head.map(cell => '<th scope="col">' + esc(cell) + '</th>').join('') + '</tr></thead><tbody>' + rows.map(row => row.section ? '<tr class="head"><th colspan="' + head.length + '">' + esc(row.section) + '</th></tr>' : '<tr>' + row.map((cell, i) => i ? '<td>' + esc(cell) + '</td>' : '<th scope="row">' + esc(cell) + '</th>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  const tableHtml = (head, rows, more) => { sheets.push([head, ...rows]); return '<div class="scroll"><table><thead><tr>' + head.map(cell => '<th scope="col">' + esc(cell) + '</th>').join('') + '</tr></thead><tbody>' + rows.map(row => row.section ? '<tr class="head"><th colspan="' + head.length + '">' + esc(row.section) + '</th></tr>' : '<tr>' + row.map((cell, i) => i ? '<td>' + esc(cell) + '</td>' : '<th scope="row">' + esc(cell) + '</th>').join('') + '</tr>').join('') + '</tbody></table></div>' + (more || ''); };
+  const csvButton = i => '<button type="button" data-csv="' + i + '">' + t('csv') + '</button>';
+  const tableCard = (title, note, head, rows) => { const i = sheets.length, made = tableHtml(head, rows); return '<section class="card"' + (title ? '' : ' id="table"') + '>' + (title ? '' : '<button type="button" class="link" data-go="chart-card">' + t('tochart') + '</button>') + (title ? '<div class="tools first"><h2>' + esc(title) + '</h2>' + csvButton(i) + '</div>' : '') + (note ? '<p>' + esc(note) + '</p>' : '') + made + '<p class="note">' + esc(t('words')) + '</p></section>'; };
   const statHead = () => ['n', 'na', 'missing', 'ccy', 'zeros', 'mean', 'sd'].map(t).concat('P10', 'P25', t('median'), 'P75', 'P90', t('max'));
-  const statRow = (name, rows, field, positive) => {
-    const s = C.describe(rows, field.id, positive), show = key => s.n && Number.isFinite(s[key]) ? field.show(s[key]) : '—', year = field.id === 'contract_year';
-    return [name, ...[s.n, s.na, s.missing, s.other, s.zeros].map(v => v.toLocaleString()), year ? '—' : show('mean'), year ? '—' : show('sd'), ...['p10', 'p25', 'median', 'p75', 'p90', 'max'].map(show)];
+  const statRow = (name, rows, field) => {
+    const s = C.describe(rows, field.id, positive(field)), show = key => s.n && Number.isFinite(s[key]) ? field.show(s[key]) : '—', year = field.id === 'contract_year';
+    return [name, ...[s.n, s.na, s.missing, s.other, s.zeros].map(thousands), year ? '—' : show('mean'), year ? '—' : show('sd'), ...['p10', 'p25', 'median', 'p75', 'p90', 'max'].map(show)];
   };
-  const groupsForTable = rows => state.by ? split(rows, state.by, 15) : [];
-  const numberTable = (rows, field) => [[t('group'), ...statHead()], [statRow(t('every'), rows, field, state.zero), ...groupsForTable(rows).map(group => statRow(group.name, group.rows, field, state.zero))]];
+  const numberTable = (rows, field, by) => [[t('group'), ...statHead()], [statRow(t('every'), rows, field), ...(by ? split(rows, by) : []).map(group => statRow(group.name, group.rows, field))]];
   function categoryTable(rows, field) {
-    const counted = C.count(rows, field.id), groups = groupsForTable(rows).slice(0, 6);
-    const inside = groups.map(group => { const c = C.count(group.rows, field.id); return { n: c.n, get: new Map(c.items.map(item => [item.key, item.n])) }; });
-    const body = counted.items.map(item => [word(field.id, item.key), item.n.toLocaleString(), pctText(item.n / counted.n), ...inside.map(group => pctText((group.get.get(item.key) || 0) / (group.n || 1)))]);
-    [['NA', counted.blank.NA], ['missing', counted.blank.missing]].forEach(([name, n]) => body.push([name, n.toLocaleString(), '—', ...groups.map(() => '—')]));
-    return [[t('value'), t('yes'), t('share'), ...groups.map(group => group.name)], body];
+    const counted = C.count(rows, field.id);
+    return [[t('value'), t('yes'), t('share')], counted.items.map(item => [word(field.id, item.key), thousands(item.n), pctText(item.n / counted.n)]).concat([[t('na'), thousands(counted.blank.NA), '—'], [t('missing'), thousands(counted.blank.missing), '—']])];
   }
-  const NUMBERS = [['royalty_max_pct', 1], ['royalty_min_pct', 1], ['license_fee_usd', 0], ['milestone_total_usd', 0], ['milestone_to_fee', 0], ['licensor_prior_deals_count', 0], ['licensee_prior_deals_count', 0]];
+  /* Every category of both columns: share of the row and number of contracts. */
+  function crossTable(rows, across, down) {
+    const cols = C.count(rows, across.id).items;
+    return [[label(down.id), t('n'), ...cols.map(col => word(across.id, col.key)), t('na'), t('missing')], [{ name: t('every'), rows }, ...split(rows, down.id)].map(group => {
+      const c = C.count(group.rows, across.id), got = new Map(c.items.map(item => [item.key, item.n]));
+      return [group.name, thousands(c.n), ...cols.map(col => { const n = got.get(col.key) || 0; return n ? pctText(n / c.n) + ' (' + thousands(n) + ')' : '0'; }), thousands(c.blank.NA), thousands(c.blank.missing)];
+    })];
+  }
+  const NUMBERS = ['royalty_max_pct', 'royalty_min_pct', 'license_fee_usd', 'milestone_total_usd', 'milestone_to_fee', 'licensor_prior_deals_count', 'licensee_prior_deals_count'];
   const SHARES = [['exclusivity', 'exclusive'], ['exclusivity_scope', 'global'], ['tech_stage', 'early'], ['is_rnd', 'yes'], ['has_milestone_payment', 'yes'], ['cross_border', 'yes'], ['prior_partner', 'yes']];
   const PAIRS = [['exclusivity', 'exclusive', 'non-exclusive'], ['cross_border', 'yes', 'no'], ['prior_partner', 'yes', 'no'], ['tech_stage', 'early', 'late']];
   const RHO = ['royalty_max_pct', 'license_fee_usd', 'milestone_total_usd', 'licensor_prior_deals_count', 'licensee_prior_deals_count', 'milestone', 'exclusive', 'global_scope', 'early', 'rnd', 'cross', 'partner', 'pharma'];
   const rhoName = id => FIELD[id] ? label(id) : word(C.FLAGS[id][0], C.FLAGS[id][1]);
-  const middle = (rows, id, positive) => { const s = C.describe(rows, id, positive); return s.n >= 5 ? FIELD[id].show(s.median) + ' (' + s.n + ')' : '— (' + s.n + ')'; };
-  function correlationChart(rows) {
+  const middle = (rows, id) => { const s = C.describe(rows, id, positive(FIELD[id])); return s.n >= 5 ? FIELD[id].show(s.median) + ' (' + thousands(s.n) + ')' : '— (' + s.n + ')'; };
+  function correlationChart(rows, pairs) {
+    const wide = W; W = 900;
     const a = 218, w = (W - a - 4) / RHO.length, h = 30, top = 8; let out = '';
     const shade = v => (v > 0 ? ['#efefef', '#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#1b64be'] : ['#efefef', '#fbd9d6', '#f5b3ae', '#ee8c87', '#e56362', '#c93536'])[Math.min(5, Math.round(Math.abs(v) * 7))];
     RHO.forEach((down, r) => {
@@ -517,12 +624,54 @@ tbody tr.head th{background:var(--soft);font-weight:600}
       RHO.slice(0, r + 1).forEach((across, c) => {
         const x = a + c * w, y = top + r * h;
         if (r === c) { out += text(x + w / 2, y + 20, '(' + (c + 1) + ')', { 'text-anchor': 'middle', class: 'dim', 'font-size': 12 }); return; }
-        const { n, rho } = C.correlate(rows, down, across), ok = Number.isFinite(rho) && n >= 10;
-        const i = hit(rhoName(down) + ' × ' + rhoName(across) + '\n' + (ok ? 'ρ = ' + rho.toFixed(2) : '—') + '\nN=' + n, [], '');
-        out += tag('rect', { x: x + 1, y: y + 1, width: w - 2, height: h - 2, rx: 3, fill: ok ? shade(rho) : '#ffffff', class: 'mark', 'data-i': i }) + tag('text', { x: x + w / 2, y: y + 20, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:' + (ok && Math.abs(rho) >= 0.65 ? '#fff' : '#191919'), 'pointer-events': 'none' }, ok ? rho.toFixed(2).replace('-0.00', '0.00').replace('-', '−') : '—');
+        const { n, rho } = C.correlate(rows, down, across), ok = Number.isFinite(rho) && n >= 10, shown = ok ? rho.toFixed(2).replace('-0.00', '0.00').replace('-', '−') : '—';
+        pairs.push([rhoName(down), rhoName(across), ok ? rho.toFixed(3) : '', n]);
+        const i = hit(rhoName(down) + ' × ' + rhoName(across) + '\n' + (ok ? 'ρ = ' + shown : '—') + '\nN=' + thousands(n), [], '');
+        out += tag('rect', { x: x + 1, y: y + 1, width: w - 2, height: h - 2, rx: 3, fill: ok ? shade(rho) : '#ffffff', class: 'mark', 'data-i': i }) + tag('text', { x: x + w / 2, y: y + 20, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:' + (ok && Math.abs(rho) >= 0.65 ? '#fff' : '#191919'), 'pointer-events': 'none' }, shown);
       });
     });
-    return svg(top + RHO.length * h + 6, out, t('t3'));
+    out = svg(top + RHO.length * h + 6, out, t('t3')); W = wide; return out;
+  }
+
+  /* ---------- the finding above a chart: one plain sentence, then the numbers behind it ---------- */
+  const ANSWER = { has_milestone_payment: 'yes', exclusivity: 'exclusive', exclusivity_scope: 'regional', tech_stage: 'early', is_rnd: 'yes', cross_border: 'yes', prior_partner: 'yes' };
+  const NOUN = { royalty_max_pct: ['highest royalty rate', '最高權利金'], royalty_min_pct: ['lowest royalty rate', '最低權利金'], license_fee_usd: ['licence fee', '授權費'], milestone_total_usd: ['maximum of milestone payments', '里程碑金上限'], milestone_to_fee: ['ratio of maximum milestones to the licence fee', '里程碑金上限和授權費的倍數'], royalty_spread: ['gap between highest and lowest royalty rate, in percentage points', '最高和最低權利金差幾個百分點'], contract_year: ['signing year', '簽約年份'], licensor_prior_deals_count: ['number of earlier deals of the licensor in this database', '授權方在本資料庫裡的先前合約數'], licensee_prior_deals_count: ['number of earlier deals of the licensee in this database', '被授權方在本資料庫裡的先前合約數'] };
+  const zeroIn = (field, rows) => rows.some(row => row[field.id] === 0), low = field => field.id === 'royalty_min_pct';
+  const noun = (field, rows) => NOUN[field.id][lang] + (!field.free ? '' : positive(field) ? lang ? '（只算大於 0）' : ' (above zero only)' : !zeroIn(field, rows) ? '' : low(field) ? lang ? '（含 0% 的費率）' : ' (rates of 0% included)' : lang ? '（含免權利金）' : ' (royalty-free included)');
+  const bold = value => '<b>' + esc(value) + '</b>';
+  const where = () => { const filters = filterText(state); return filters ? esc(filters) + (lang ? '，' : ', ') : ''; };
+  const first = words => lang || where() ? words : words[0].toUpperCase() + words.slice(1);
+  const only = n => n < 30 ? (lang ? '（只有 ' + n + ' 份）' : ' (only ' + say_('contracts', n) + ')') : '';
+  function finding(sentence, counts, total, left) {
+    const parts = left.filter(([n]) => n).map(([n, name]) => name + ' ' + thousands(n));
+    return '<div class="answer"><p class="say">' + where() + sentence + '</p><p class="counts">' + esc(counts) + '</p>' + (parts.length ? '<p class="sub">' + esc(t('total') + thousands(total) + (lang ? '；' : '; ') + t('out') + parts.join(' · ')) + '</p>' : '') + '</div>';
+  }
+  /* Two groups to name: the only two, or the two with the most contracts. Small groups are named only when nothing larger exists. */
+  function leading(groups) {
+    const usable = groups.filter(group => group.n >= 5).sort((a, b) => b.n - a.n), large = usable.filter(group => group.n >= 30);
+    return { two: usable.length === 2 ? usable : large.length > 1 ? large.slice(0, 2) : usable.slice(0, 2), many: usable.length > 2 };
+  }
+  const largestTwo = many => many ? lang ? '（合約最多的兩組）' : ', the two groups with the most contracts' : '';
+  const sizes = two => two.map(group => (lang ? group.name + ' ' : group.name + ': ') + say_('of', group.n)).join(' · ');
+  function answer(rows, field, by) {
+    const groups = by ? split(rows, by) : [];
+    if (field.kind === 'num') {
+      const s = C.describe(rows, field.id, positive(field)); if (!s.n) return '';
+      const left = [[s.na, t('na')], [s.missing, t('missing')], [s.other, t('ccy')], [positive(field) ? s.zeros : 0, t(low(field) ? 'zerolow' : 'royaltyfree')]];
+      const half = (lang ? '中間一半是 ' : 'middle half ') + field.show(s.p25) + '–' + field.show(s.p75);
+      const { two, many } = leading(groups.map(group => ({ name: group.name, rows: group.rows, ...C.describe(group.rows, field.id, positive(field)) }))), name = noun(field, two.length ? two.flatMap(group => group.rows) : rows);
+      if (two.length) return finding(lang ? name + '的中位數：' + two.map(group => esc(group.name) + ' ' + bold(field.show(group.median)) + only(group.n)).join('，') + largestTwo(many) : first('median ' + name) + ': ' + two.map(group => esc(group.name) + ' ' + bold(field.show(group.median)) + only(group.n)).join(', ') + largestTwo(many), sizes(two) + (many ? ' · ' + (lang ? '全部 ' : 'all: ') + field.show(s.median) + (lang ? '，' : ', ') + say_('of', s.n) : ''), rows.length, left);
+      return finding(lang ? name + '的中位數是 ' + bold(field.show(s.median)) + only(s.n) : first('the median ' + name + ' is ') + bold(field.show(s.median)) + only(s.n) + '.', say_('valued', s.n) + ' · ' + half, rows.length, left);
+    }
+    const all = C.count(rows, field.id); if (!all.n) return '';
+    const left = [[all.blank.NA, t('na')], [all.blank.missing, t('missing')]], key = ANSWER[field.id] && all.items.some(item => item.key === ANSWER[field.id]) ? ANSWER[field.id] : all.items[0].key, name = word(field.id, key), top = all.items;
+    const { two, many } = leading(groups.map(group => { const c = C.count(group.rows, field.id), found = c.items.find(item => item.key === key); return { name: group.name, n: c.n, part: found ? found.n / c.n : 0 }; }));
+    if (two.length) return finding(lang ? '「' + esc(name) + '」的占比：' + two.map(group => esc(group.name) + ' ' + bold(pctText(group.part)) + only(group.n)).join('，') + largestTwo(many) : first('share of “' + esc(name) + '”: ') + two.map(group => esc(group.name) + ' ' + bold(pctText(group.part)) + only(group.n)).join(', ') + largestTwo(many), sizes(two), rows.length, left);
+    const counts = say_('valued', all.n);
+    if (ANSWER[field.id]) return finding(lang ? '「' + esc(name) + '」占 ' + bold(pctText(top.find(item => item.key === key).n / all.n)) + only(all.n) : '“' + esc(name) + '” makes up ' + bold(pctText(top.find(item => item.key === key).n / all.n)) + only(all.n) + '.', counts, rows.length, left);
+    const part = item => bold(pctText(item.n / all.n)), ties = top.filter(item => item.n === top[0].n), called_ = item => lang ? '「' + esc(word(field.id, item.key)) + '」' : '“' + esc(word(field.id, item.key)) + '”';
+    if (ties.length > 1) return finding(ties.length > 2 ? lang ? ties.length + ' 類並列最多，各占 ' + part(top[0]) : first(ties.length + ' groups are equally large, with ' + part(top[0]) + ' each.') : lang ? '並列最多的是' + ties.map(called_).join('和') + '，各占 ' + part(top[0]) : first('the largest groups are ') + ties.map(called_).join(' and ') + ', with ' + part(top[0]) + ' each.', counts, rows.length, left);
+    return finding(lang ? '最多的是' + called_(top[0]) + '，占 ' + part(top[0]) + (top[1] ? '；其次是' + called_(top[1]) + '，占 ' + part(top[1]) : '') : first('the largest group is ') + called_(top[0]) + ' with ' + part(top[0]) + (top[1] ? ', then ' + called_(top[1]) + ' with ' + part(top[1]) : '') + '.', counts, rows.length, left);
   }
 
   /* ---------- page ---------- */
@@ -531,76 +680,108 @@ tbody tr.head th{background:var(--soft);font-weight:600}
   const button = (change, shown, on) => '<button type="button" data-change="' + esc(JSON.stringify(change)) + '" aria-pressed="' + Boolean(on) + '">' + esc(shown) + '</button>';
   const sparks = {};
   function spark(field) {
-    const tall = 26, sizes = field.kind === 'num' ? field.bins.map(bin => ROWS.filter(row => C.isNumber(row[field.id]) && bin.test(row[field.id])).length) : C.count(ROWS, field.id).items.slice(0, 12).map(item => item.n);
+    const tall = 24, sizes = field.kind === 'num' ? field.bins.map(bin => ROWS.filter(row => C.isNumber(row[field.id]) && !(field.free && row[field.id] === 0) && bin.test(row[field.id])).length) : C.count(ROWS, field.id).items.slice(0, 12).map(item => item.n);
     const peak = Math.max(...sizes, 1), w = 64 / Math.max(sizes.length, 4);
-    return '<svg width="64" height="' + tall + '" aria-hidden="true">' + sizes.map((n, i) => tag('rect', { x: (i * w).toFixed(1), y: (tall - tall * n / peak).toFixed(1), width: Math.max(w - 1, 1).toFixed(1), height: Math.max(tall * n / peak, n ? 1 : 0).toFixed(1), fill: '#84b9f3' })).join('') + '</svg>';
+    return '<svg width="64" height="' + tall + '" aria-hidden="true">' + sizes.map((n, i) => tag('rect', { x: (i * w).toFixed(1), y: (tall - tall * n / peak).toFixed(1), width: Math.max(w - 1, 1).toFixed(1), height: Math.max(tall * n / peak, n ? 1 : 0).toFixed(1), fill: 'currentColor' })).join('') + '</svg>';
   }
-  const side = () => Object.keys(GROUPS).map(group => '<div class="group"><h3>' + esc(GROUPS[group][lang]) + '</h3><div>' + FIELDS.filter(field => field.group === group).map(field => '<button type="button" class="item" data-field="' + field.id + '" aria-pressed="' + (state.v === 'one' && state.f === field.id) + '"><span>' + esc(label(field.id)) + '</span>' + (sparks[field.id] = sparks[field.id] || spark(field)) + '<code>' + (field.source === 'calculated' ? (lang ? '由其他欄位計算' : 'calculated') : field.source || field.id) + '</code></button>').join('') + '</div></div>').join('');
-  const legend = groups => groups.length > 1 ? '<div class="legend">' + groups.map(group => '<span><i style="background:' + group.color + '"></i>' + esc(group.name + (group.values ? '　N=' + group.values.length.toLocaleString() : '')) + '</span>').join('') + '</div>' : '';
-  const saveButtons = () => '<button type="button" id="png">' + t('png') + '</button><button type="button" id="csv">' + t('csv') + '</button>';
-  const filterText = () => FILTERS.filter(id => state[id]).map(id => word(id, state[id])).concat(state.from || state.to ? (state.from || '…') + '–' + (state.to || '…') : []).join(' · ');
-  const chartCard = (title, note, tools, key, chart, foot) => '<section class="card" id="chart-card"><h2>' + esc(title) + '</h2><p>' + esc(state.embed && filterText() ? filterText() : note) + '</p>' + (state.embed ? '' : '<div class="tools">' + tools + saveButtons() + '</div>') + legend(key) + '<div class="chart">' + (chart || '<p>' + esc(t('empty')) + '</p>') + '</div><p class="note">' + esc((foot + ' ' + (state.embed ? '' : t('clicktip'))).trim()) + '</p></section>';
+  const sourceOf = field => field.source === 'calculated' ? (lang ? '由其他欄位計算' : 'calculated from other columns') : field.source || field.id;
+  const side = () => Object.keys(GROUPS).map(group => '<div class="group"><h3>' + esc(GROUPS[group][lang]) + '</h3>' + FIELDS.filter(field => field.group === group).map(field => '<button type="button" class="item" data-field="' + field.id + '" title="' + esc(sourceOf(field)) + '" aria-pressed="' + (state.f === field.id) + '"><span>' + esc(label(field.id)) + '</span>' + (sparks[field.id] = sparks[field.id] || spark(field)) + '</button>').join('') + '</div>').join('') + '<p class="note">' + esc(t('small')) + '</p>';
+  const legend = groups => groups.length > 1 ? '<div class="legend">' + groups.map(group => '<span><i style="background:' + group.color + '"></i>' + esc(group.name + (group.values ? '　N=' + thousands(group.values.length) : '')) + '</span>').join('') + '</div>' : '';
+  /* Title, finding, tabs and settings, chart, how to read it, source and actions: the order that large data sites use. */
+  function chartCard({ title, answer: found, tools, tabs, key, chart, notes, wide, csv, field, some }) {
+    const filters = filterText(state), missed = omitted.length ? '<p>' + omitted.length + ' ' + esc(t('omitted')) + ' ' + esc(omitted.join(lang ? '、' : ', ')) + '</p>' : '', source = t('source') + raw.first + ' – ' + raw.last;
+    const about = field ? '<p>' + esc(field.note[lang]) + '</p><p>' + esc(t('column') + sourceOf(field)) + '</p>' : '', full = document.fullscreenElement;
+    return '<section class="card" id="chart-card"><h2>' + esc(title) + (filters && !(chart && found) ? ' <small>' + esc(filters) + '</small>' : '') + '</h2>' + (chart && found || '')
+      + (state.embed ? '' : '<div class="tools">' + (tabs || '') + '<span class="right">' + (tools || '') + (csv ? '' : '<button type="button" class="link" data-go="table">' + t('totable') + '</button>') + '<button type="button" id="full">' + t(full ? 'leave' : 'full') + '</button></span></div>') + legend(key || [])
+      + '<div class="chart' + (wide ? ' wide' : '') + '">' + (chart || '<p>' + esc(t(some ? 'toofew' : 'empty')) + '</p>') + '</div>' + (chart ? '<p class="note">' + esc(notes.concat(sparse ? t('fewnote') : '').filter(Boolean).join(' ')) + '</p>' : '')
+      + (state.embed ? '' : (chart && (about || missed) ? '<details class="note"><summary>' + t('about') + '</summary>' + about + missed + '</details>' : '') + '<footer><span>' + esc(source) + '</span>' + (chart ? '<button type="button" id="png">' + t('png') + '</button>' : '') + csvButton(csv || 0) + '<button type="button" id="copy">' + t('copy') + '</button></footer>') + '</section>';
+  }
 
   function oneField(rows) {
-    const field = FIELD[state.f], number = field.kind === 'num';
-    if (state.by === state.f) state.by = '';
-    let mode = state.c; if (!number && (mode === 'cdf' || state.by)) mode = state.by ? 'box' : 'hist';
-    if (mode === 'box' && !state.by) state.by = state.f === 'exclusivity' ? 'cross_border' : 'exclusivity';
-    let chart = '', foot = '', key = [];
-    if (number && mode === 'cdf') { chart = cumulative(rows, field); foot = t('cdfnote'); key = curves ? curves.groups : []; }
-    else if (number && mode === 'box') { chart = boxes(rows, field, state.by); foot = t('boxnote'); }
-    else if (number) chart = histogram(rows, field);
-    else if (mode === 'box') {
-      if (C.count(rows, field.id).items.length <= 5) { const made = stacked(rows, field, state.by); chart = made.svg; key = made.legend; } else chart = heat(rows, field, FIELD[state.by]);
-      foot = t('rownote');
-    } else chart = categoryBars(rows, field);
-    if (number && state.by && mode !== 'box' && C.count(rows, state.by).items.length > 5) foot += ' ' + t('top5');
-    table = number ? numberTable(rows, field) : categoryTable(rows, field);
-    const modes = number ? [['hist', 'hist'], ['cdf', 'cdf'], ['box', 'box']] : [['hist', 'bars'], ['box', 'box']];
-    const tools = '<span class="seg">' + modes.map(([id, name]) => button(id === 'hist' && !number ? { c: id, by: '' } : { c: id }, t(name), mode === id)).join('') + '</span>' + picker('by', state.by, [['', t('none')], ...SPLITS.filter(id => id !== state.f).map(id => [id, label(id)])], t('by'))
-      + (field.zeros ? '<label><input type="checkbox" data-flag="zero"' + (state.zero ? ' checked' : '') + '>' + esc(t('zero')) + '</label>' : '')
-      + (mode === 'hist' && !state.by ? '<label><input type="checkbox" data-flag="pct"' + (state.pct ? ' checked' : '') + '>' + esc(t('pct')) + '</label>' : '');
-    return chartCard(label(field.id) + (state.by ? ' · ' + label(state.by) : ''), field.note[lang], tools, key, chart, foot) + (state.embed ? '' : '<section class="card">' + tableHtml(table[0], table[1]) + '</section>');
+    const field = FIELD[state.f], number = field.kind === 'num', by = state.by, mode = state.c;
+    let chart = '', notes = [], key = [];
+    if (number && mode === 'cdf') { chart = cumulative(rows, field); notes = [t('cdfnote'), field.log && t('logs'), !state.embed && t('dottip')]; key = curves ? curves.groups : []; }
+    else if (number && mode === 'box') { chart = boxes(rows, field, by); notes = [field.log && t('logs')]; }
+    else if (number) { chart = histogram(rows, field); notes = [by && t('inside'), field.log && t('bins')]; }
+    else if (by) { if (C.count(rows, field.id).items.length <= 5) { const made = stacked(rows, field, by); chart = made.svg; key = made.legend; } else chart = heat(rows, field, FIELD[by]); notes = [t('rownote')]; }
+    else chart = categoryBars(rows, field);
+    key.forEach(group => { if (group.values) few(group.values.length); });
+    notes = [...notes, !state.embed && mode !== 'cdf' && t('clicktip')];
+    const table = number ? numberTable(rows, field, by) : by ? crossTable(rows, field, FIELD[by]) : categoryTable(rows, field), zeros = field.free ? rows.filter(row => row[field.id] === 0).length : 0;
+    const modes = number ? [['hist', 'hist'], ['box', 'box'], ['cdf', 'cdf']] : [['hist', 'bars'], ['box', 'box']];
+    const tabs = '<span class="seg">' + modes.map(([id, name]) => button(id === 'hist' && !number ? { c: id, by: '' } : { c: id }, t(name), mode === id)).join('') + '</span>', tools = picker('by', by, [['', t('none')], ...SPLITS.filter(id => id !== state.f).map(id => [id, label(id)])], t('by'))
+      + (field.free ? '<label><input type="checkbox" data-flag="free"' + (state.free ? ' checked' : '') + '>' + esc(t(low(field) ? 'freelow' : 'free') + ' (' + thousands(zeros) + ')') + '</label>' : '')
+      + (mode === 'hist' && !by ? '<label><input type="checkbox" data-flag="pct"' + (state.pct ? ' checked' : '') + '>' + esc(t('pct')) + '</label>' : '');
+    const below = state.embed ? '' : tableCard('', '', table[0], table[1]);
+    return chartCard({ title: label(field.id) + (by ? ' · ' + label(by) : ''), answer: answer(rows, field, by), tools, tabs, key, chart, notes, field, some: rows.some(row => !C.isBlank(row[field.id])) }) + below;
   }
   function twoFields(rows) {
-    const fx = FIELD[state.x], fy = FIELD[state.y], numbers = [fx, fy].filter(field => field.kind === 'num'); let chart = '', foot = '';
-    if (numbers.length === 2) { const made = scatter(rows, fx, fy); chart = made.svg; if (chart) foot = t('rho') + ' ' + made.rho.toFixed(2) + ' · N=' + made.n + '.'; }
-    else if (numbers.length) { chart = boxes(rows, numbers[0], (fx === numbers[0] ? fy : fx).id); foot = t('boxnote'); }
-    else { chart = heat(rows, fx, fy); foot = t('rownote'); }
-    state.by = ''; table = numbers.length ? [[t('var'), ...statHead()], numbers.map(field => statRow(label(field.id), rows, field))] : categoryTable(rows, fx);
-    const list = FIELDS.map(field => [field.id, label(field.id)]);
-    return chartCard(label(fx.id) + ' × ' + label(fy.id), '', picker('x', state.x, list, t('x')) + picker('y', state.y, list, t('y')), [], chart, foot) + (state.embed ? '' : '<section class="card">' + tableHtml(table[0], table[1]) + '</section>');
+    const fx = FIELD[state.x], fy = FIELD[state.y], numbers = [fx, fy].filter(field => field.kind === 'num'); let some = rows.some(row => !C.isBlank(row[fx.id]) && !C.isBlank(row[fy.id])), chart = '', notes = [], found = '', table;
+    if (numbers.length === 2) {
+      const made = scatter(rows, fx, fy);
+      some = made.data.length > 0;
+      if (made.svg) {
+        chart = made.svg; notes = [(fx.log || fy.log) && t('logs'), made.amounts && t('equalnote'), made.strip && t('strip'), t('darker')];
+        const pair = [fx.id, fy.id].sort().join() === 'license_fee_usd,milestone_total_usd', rho = Number.isFinite(made.rho) ? made.rho.toFixed(2).replace('-', '−') : '—', ratio = made.ratio.toPrecision(3) * 1;
+        found = finding(!pair && !Number.isFinite(made.rho) ? lang ? '其中一個欄位的值都一樣，算不出相關' : first('no correlation can be calculated, because one column has a single value.') : pair ? lang ? '里程碑金上限是授權費的幾倍？中位數是 ' + bold(ratio + ' 倍') + only(made.n) : first('the median ratio of maximum milestones to the licence fee is ') + bold(ratio + '×') + only(made.n) + '.' : lang ? esc(label(fx.id)) + '和' + esc(label(fy.id)) + '的等級相關是 ' + bold(rho) + only(made.n) : first('the rank correlation between ') + esc(NOUN[fx.id][0]) + ' and ' + esc(NOUN[fy.id][0]) + ' is ' + bold(rho) + only(made.n) + '.', say_('both', made.n) + (pair ? ' · ' + t('spearman') + rho : ' · Spearman'), rows.length, [[rows.length - made.n, t('lacking')]]);
+      }
+      table = [[t('var'), ...statHead()], (fx === fy ? [fx] : numbers).map(field => statRow(label(field.id), made.data, field))];
+    } else if (numbers.length) { const other = fx === numbers[0] ? fy : fx; chart = boxes(rows, numbers[0], other.id); notes = [numbers[0].log && t('logs')]; found = answer(rows, numbers[0], other.id); table = numberTable(rows, numbers[0], other.id); }
+    else { chart = heat(rows, fx, fy); notes = [t('rownote')]; found = answer(rows, fx, fy.id); table = crossTable(rows, fx, fy); }
+    const list = FIELDS.map(field => [field.id, label(field.id)]), frees = [fx, fy].filter(field => field.free);
+    const free = frees.length ? '<label><input type="checkbox" data-flag="free"' + (state.free ? ' checked' : '') + '>' + esc(t(frees.every(low) ? 'freelow' : 'free')) + '</label>' : '';
+    notes = [...notes, !state.embed && t('clicktip')];
+    const below = state.embed ? '' : tableCard('', '', table[0], table[1]);
+    return chartCard({ title: label(fx.id) + ' × ' + label(fy.id), answer: found, tools: picker('x', state.x, list, t('x')) + picker('y', state.y, list, t('y')) + button({ x: state.y, y: state.x }, t('swap')) + free, chart, notes, some }) + below;
   }
   function threeTables(rows) {
-    const first = NUMBERS.map(([id, positive]) => statRow(label(id) + (positive ? (lang ? '，大於 0' : ', above 0') : ''), rows, FIELD[id], positive));
-    const second = SHARES.map(([id, yes]) => { const c = C.count(rows, id), n = (c.items.find(item => item.key === yes) || { n: 0 }).n; return [word(id, yes), n.toLocaleString(), c.n.toLocaleString(), pctText(n / (c.n || 1)), c.blank.NA.toLocaleString(), c.blank.missing.toLocaleString()]; });
-    const third = [];
-    PAIRS.forEach(([id, a, b]) => { third.push({ section: label(id) }); [a, b].forEach(key => { const part = rows.filter(row => row[id] === key), m = part.filter(row => row.has_milestone_payment === 'yes').length; third.push([word(id, key), part.length.toLocaleString(), part.length ? pctText(m / part.length) : '—', middle(part, 'royalty_max_pct', true), middle(part, 'license_fee_usd'), middle(part, 'milestone_total_usd')]); }); });
-    table = [[t('var'), ...statHead()], first];
-    const chart = chartCard(t('t3'), t('t3note'), '', [], correlationChart(rows), '').replace(esc(t('clicktip')), '');
-    if (state.embed) return chart;
-    return '<section class="card"><h2>' + esc(t('t1')) + '</h2>' + tableHtml(table[0], first) + '</section><section class="card"><h2>' + esc(t('t1b')) + '</h2>' + tableHtml([t('var'), t('yes'), t('n'), t('share'), 'NA', 'missing'], second) + '</section><section class="card"><h2>' + esc(t('t2')) + '</h2><p>' + esc(t('t2note')) + '</p>' + tableHtml([t('group'), t('yes'), t('milestoneShare'), label('royalty_max_pct'), label('license_fee_usd'), label('milestone_total_usd')], third) + '</section>' + chart;
+    const pairs = [], matrix = correlationChart(rows, pairs);
+    const card = i => chartCard({ title: t('t3'), chart: matrix, notes: [t('t3note')], wide: true, csv: i, answer: '' });
+    if (state.embed) return card(0);
+    const first = tableCard(t('t1'), t('t2note').split(lang ? '。' : '. ').slice(1).join(lang ? '。' : '. '), [t('var'), ...statHead()], NUMBERS.map(id => statRow(label(id) + (positive(FIELD[id]) ? (lang ? '，大於 0' : ', above 0') : ''), rows, FIELD[id])));
+    const second = tableCard(t('t1b'), '', [t('var'), t('yes'), t('n'), t('share'), t('na'), t('missing')], SHARES.map(([id, yes]) => { const c = C.count(rows, id), n = (c.items.find(item => item.key === yes) || { n: 0 }).n; return [word(id, yes), thousands(n), thousands(c.n), c.n ? pctText(n / c.n) : '—', thousands(c.blank.NA), thousands(c.blank.missing)]; }));
+    const body = []; PAIRS.forEach(([id, a, b]) => { body.push({ section: label(id) }); [a, b].forEach(key => { const part = rows.filter(row => row[id] === key), m = part.filter(row => row.has_milestone_payment === 'yes').length; body.push([word(id, key), thousands(part.length), part.length ? pctText(m / part.length) : '—', middle(part, 'royalty_max_pct'), middle(part, 'license_fee_usd'), middle(part, 'milestone_total_usd')]); }); });
+    const third = tableCard(t('t2'), t('t2note'), [t('group'), t('yes'), t('milestoneShare'), label('royalty_max_pct'), label('license_fee_usd'), label('milestone_total_usd')], body);
+    sheets.push([[t('var') + ' 1', t('var') + ' 2', 'Spearman', 'N'], ...pairs]);
+    return first + second + third + card(sheets.length - 1);
   }
+  /* The columns of the view come first, the largest values on top. */
   function contractList() {
     if (!picked || !picked.rows.length) return '';
-    const amount = (row, id) => C.isNumber(row[id]) ? FIELD[id].show(row[id]) : row[id] === C.OTHER ? t('ccy') : row[id];
-    return '<section class="card" id="contracts"><div class="tools"><h2>' + esc(t('listed')) + (lang ? '：' : ': ') + esc(picked.name) + ' (' + picked.rows.length.toLocaleString() + ')</h2><button type="button" id="close">' + t('close') + '</button></div>' + (picked.rows.length > 100 ? '<p>' + t('showing') + '</p>' : '')
-      + '<div class="scroll"><table class="list"><thead><tr>' + ['date', 'name', 'parties'].map(t).concat(label('royalty_max_pct'), label('license_fee_usd'), label('milestone_total_usd'), t('open')).map(name => '<th scope="col">' + esc(name) + '</th>').join('') + '</tr></thead><tbody>'
-      + picked.rows.slice(0, 100).map(row => '<tr>' + [row.contract_date, row.title, row.licensor + ' → ' + row.licensee, amount(row, 'royalty_max_pct'), amount(row, 'license_fee_usd'), amount(row, 'milestone_total_usd')].map(cell => '<td>' + esc(cell) + '</td>').join('') + '<td><a target="_blank" rel="noopener noreferrer" href="' + esc(raw.link + row.source_url) + '">' + t('open') + ' ↗</a></td></tr>').join('') + '</tbody></table></div></section>';
+    const shown = (row, id) => C.isNumber(row[id]) ? FIELD[id].show(row[id]) : row[id] === C.OTHER ? t('ccy') : row[id] === C.NA ? t('na') : row[id] === C.MISSING ? t('missing') : word(id, row[id]);
+    const here = [...new Set(state.v === 'two' ? [state.x, state.y] : [state.f, state.by])].filter(Boolean), columns = [...new Set([...here, 'royalty_max_pct', 'license_fee_usd', 'milestone_total_usd'])], sort = here.find(id => FIELD[id].kind === 'num');
+    const rows = sort ? [...picked.rows].sort((a, b) => (C.isNumber(b[sort]) ? b[sort] : -1) - (C.isNumber(a[sort]) ? a[sort] : -1)) : picked.rows, left = rows.length - picked.shown;
+    return '<section class="card" id="contracts" tabindex="-1"><div class="tools first"><h2>' + esc(t('listed')) + (lang ? '：' : ': ') + esc(picked.name) + ' (' + thousands(rows.length) + ')</h2><button type="button" id="close">' + t('close') + '</button></div>'
+      + '<div class="scroll"><table class="list"><thead><tr>' + columns.map(label).concat(['date', 'name', 'parties', 'open'].map(t)).map(name => '<th scope="col">' + esc(name) + '</th>').join('') + '</tr></thead><tbody>'
+      + rows.slice(0, picked.shown).map(row => '<tr>' + [...columns.map(id => shown(row, id)), row.contract_date === C.MISSING ? t('missing') : row.contract_date, row.title, row.licensor + ' → ' + row.licensee].map(cell => '<td>' + esc(cell) + '</td>').join('') + '<td><a target="_blank" rel="noopener noreferrer" href="' + esc(raw.link + row.source_url) + '">' + t('open') + ' ↗</a></td></tr>').join('') + '</tbody></table></div>' + (left > 0 ? '<button type="button" id="more">' + t('more') + ' (' + thousands(left) + ')</button>' : '') + '</section>';
   }
+  /* Saved views open from one list; the button next to it adds or removes the view on screen. */
+  function savedViews() {
+    const here = query(state), names = views.map(item => nameOf(parse(item))), shown = names.map((name, i) => { const same = names.slice(0, i).filter(other => other === name).length; return [i, name + (same ? ' ' + (same + 1) : '')]; });
+    return '<span class="views">' + (views.length ? '<select data-view="1" aria-label="' + esc(t('saved')) + '" title="' + esc(t('saved')) + '">' + options([['', t('choose') + ' (' + views.length + ')'], ...shown], views.includes(here) ? views.indexOf(here) : '') + '</select>' : '') + '<button type="button" id="save">' + t(views.includes(here) ? 'keepoff' : 'save') + '</button></span>';
+  }
+  const MAIN = ['industry', 'exclusivity', 'cross_border'], EXTRA = FILTERS.filter(id => !MAIN.includes(id)).concat('from', 'to');
+  let extra = false;
 
+  const room = () => innerWidth <= 900 && !state.embed ? Math.max(300, Math.min(900, innerWidth - 60)) : 900;
   function draw() {
-    hits = []; curves = null;
+    hits = []; curves = null; sheets = []; omitted = []; sparse = false; W = room();
     document.documentElement.lang = lang ? 'zh-TW' : 'en';
     document.title = t('title') + ' · Arvin Research Studio';
-    const rows = chosen(), body = state.v === 'two' ? twoFields(rows) : state.v === 'tables' ? threeTables(rows) : oneField(rows), app = document.getElementById('app');
-    document.body.classList.toggle('embed', Boolean(state.embed));
+    const rows = chosen(), body = state.v === 'two' ? twoFields(rows) : state.v === 'tables' ? threeTables(rows) : oneField(rows), app = document.getElementById('app'), full = Boolean(document.fullscreenElement);
+    document.body.classList.toggle('embed', Boolean(state.embed)); document.body.classList.toggle('present', full);
     if (state.embed) { app.innerHTML = body; return; }
     const span = [['', t('all')]]; for (let y = 1999; y <= last; y += 1) span.push([String(y), String(y)]);
-    const now = document.activeElement, active = now && now.dataset ? (now.dataset.set ? '[data-set="' + now.dataset.set + '"]' : now.dataset.field ? '[data-field="' + now.dataset.field + '"]' : now.dataset.flag ? '[data-flag="' + now.dataset.flag + '"]' : '') : '';
-    app.innerHTML = '<header class="top"><h1>' + esc(t('title')) + '<small>' + esc(t('sub')) + raw.first + ' – ' + raw.last + '</small></h1><span class="seg">' + ['one', 'two', 'tables'].map(id => button({ v: id }, t(id), state.v === id)).join('') + '</span><button type="button" id="copy">' + t('copy') + '</button><button type="button" id="full">' + t('full') + '</button><button type="button" id="lang">' + t('other') + '</button><a href="edgar-technology-licensing-contracts.html?lang=' + (lang ? 'zh-TW' : 'en') + '#analysis">' + t('back') + '</a></header>'
-      + '<div class="bar">' + FILTERS.map(id => picker(id, state[id], [['', t('all')], ...C.count(ROWS, id).items.map(item => [item.key, word(id, item.key)])], label(id))).join('') + picker('from', state.from, span, t('from')) + picker('to', state.to, span, t('to')) + '<button type="button" id="reset">' + t('reset') + '</button><span class="count" role="status"><b>' + rows.length.toLocaleString() + '</b> ' + t('contracts') + '</span></div>'
-      + '<div class="page"><aside class="side">' + side() + '</aside><main class="main"><section class="card"><h3>' + t('presets') + '</h3><div class="presets">' + PRESETS.map((preset, i) => '<button type="button" data-preset="' + i + '">' + esc(preset[0][lang]) + '</button>').join('') + '</div></section>' + body + contractList() + '</main></div>';
+    const now = document.activeElement, data = now && now.dataset ? now.dataset : {}, part = ['set', 'field', 'flag', 'change', 'view', 'ask', 'go'].find(key => data[key] !== undefined);
+    const active = part ? '[data-' + part + '="' + CSS.escape(data[part]) + '"]' : now && now.id && now !== document.body ? '#' + CSS.escape(now.id) : '';
+    const pick = id => id === 'from' || id === 'to' ? picker(id, state[id], span, t(id)) : picker(id, state[id], [['', t('all')], ...C.count(ROWS, id).items.map(item => [item.key, word(id, item.key)])], label(id));
+    const hidden = EXTRA.filter(id => state[id]), used = FILTERS.concat('from', 'to').filter(id => state[id]).length;
+    app.innerHTML = '<header class="top"><h1>' + esc(t('title')) + '<small>' + esc(t('sub')) + raw.first + ' – ' + raw.last + '</small></h1><span class="seg">' + ['one', 'two', 'tables'].map(id => button({ v: id }, t(id), state.v === id)).join('') + '</span><button type="button" id="lang">' + t('other') + '</button><a href="edgar-technology-licensing-contracts.html?lang=' + (lang ? 'zh-TW' : 'en') + '#analysis">' + t('back') + '</a></header>'
+      + '<div class="bar' + (open ? ' open' : '') + '"><button type="button" id="fold" aria-expanded="' + open + '">' + t('filters') + (used ? ' (' + used + ')' : '') + '</button>' + MAIN.map(pick).join('') + (extra ? EXTRA.map(pick).join('') : '') + '<button type="button" id="extra" aria-expanded="' + extra + '">' + t(extra ? 'fewerfilters' : 'morefilters') + '</button>'
+      + (extra ? '' : hidden.map(id => '<button type="button" class="chip" data-clear="' + id + '" aria-label="' + esc(t('remove') + ' ' + state[id]) + '">' + esc(id === 'from' ? '≥ ' + state[id] : id === 'to' ? '≤ ' + state[id] : word(id, state[id])) + ' ×</button>').join('')) + (used ? '<button type="button" id="reset" class="link">' + t('reset') + '</button>' : '') + '<span class="count" role="status"><b>' + thousands(rows.length) + '</b> ' + say_('contracts', rows.length).split(' ').slice(1).join(' ') + '</span></div>'
+      + '<div class="page' + (state.v === 'one' ? '' : ' wide ' + state.v) + '">' + (state.v === 'one' ? '<nav class="side" aria-label="' + esc(t('field')) + '">' + side() + '</nav>' : '') + '<main class="main"><div class="ask"><label>' + t('presets') + ' <select data-ask="1">' + options([['', t('pick')], ...PRESETS.map((preset, i) => [i, preset[0][lang]])], presetOf(state) < 0 ? '' : presetOf(state)) + '</select></label>' + (state.v === 'one' ? '<span class="phone">' + picker('f', state.f, FIELDS.map(field => [field.id, label(field.id)]), t('field')) + '</span>' : '') + savedViews() + '</div>' + body + contractList() + '</main></div>';
+    /* One Tab stop per chart; the arrow keys move between its marks. */
+    app.querySelectorAll('.chart .mark[data-i]').forEach((mark, i) => { mark.setAttribute('tabindex', i ? '-1' : '0'); mark.setAttribute('role', hits[mark.dataset.i].rows.length ? 'button' : 'img'); mark.setAttribute('aria-label', hits[mark.dataset.i].tip.replace(/\n/g, ', ')); });
     const again = active && app.querySelector(active); if (again) again.focus({ preventScroll: true });
   }
 
@@ -608,51 +789,82 @@ tbody tr.head th{background:var(--soft);font-weight:600}
   function save(blob, name) { const link = document.createElement('a'), url = URL.createObjectURL(blob); link.href = url; link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
   function savePicture() {
     const source = document.querySelector('.chart svg'); if (!source) return;
-    const box = source.viewBox.baseVal, copy = source.cloneNode(true), head = document.querySelector('#chart-card h2').textContent, keys = [...document.querySelectorAll('#chart-card .legend span')].map(item => [item.textContent, item.firstElementChild.style.background]);
-    const top = keys.length ? 62 : 38, tall = box.height + top + 26;
-    let x = 0; const marks = keys.map(([name, color]) => { const item = tag('rect', { x, y: 38, width: 12, height: 12, rx: 3, fill: color }) + text(x + 18, 49, name); x += 40 + [...name].reduce((sum, c) => sum + (c.charCodeAt(0) > 0x2e7f ? 14 : 7.4), 0); return item; }).join('');
-    copy.setAttribute('viewBox', '0 0 ' + (W + 40) + ' ' + tall); copy.setAttribute('width', (W + 40) * 2); copy.setAttribute('height', tall * 2);
-    copy.innerHTML = '<style>text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",Inter,Arial,sans-serif;fill:#191919}.dim{fill:#5c5c5c}</style><rect width="100%" height="100%" fill="#fff"/><g transform="translate(20 0)">' + text(0, 24, head, { style: 'font-size:17px;font-weight:600' }) + marks + '<g transform="translate(0 ' + top + ')">' + source.innerHTML + '</g>' + text(0, tall - 9, ['EDGAR', raw.first + ' – ' + raw.last, filterText()].filter(Boolean).join(' · '), { class: 'dim' }) + '</g>';
+    const box = source.viewBox.baseVal, wide = box.width + 40, copy = source.cloneNode(true), head = document.querySelector('#chart-card h2').firstChild.textContent, said = [...document.querySelectorAll('#chart-card .answer p')].map(p => p.textContent), keys = [...document.querySelectorAll('#chart-card .legend span')].map(item => [item.textContent, item.firstElementChild.style.background]);
+    const from = 34 + said.length * 22, top = from + (keys.length ? 26 : 6), tall = box.height + top + 26;
+    let x = 0; const marks = keys.map(([name, color]) => { const item = tag('rect', { x, y: from, width: 12, height: 12, rx: 3, fill: color }) + text(x + 18, from + 11, name); x += 40 + [...name].reduce((sum, c) => sum + (c.charCodeAt(0) > 0x2e7f ? 14 : 7.4), 0); return item; }).join('');
+    copy.setAttribute('viewBox', '0 0 ' + wide + ' ' + tall); copy.setAttribute('width', wide * 2); copy.setAttribute('height', tall * 2);
+    copy.innerHTML = '<style>text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",Inter,Arial,sans-serif;fill:#191919}.dim{fill:#5c5c5c}</style><rect width="100%" height="100%" fill="#fff"/><g transform="translate(20 0)">' + text(0, 24, head, { style: 'font-size:17px;font-weight:600' }) + said.map((words, i) => text(0, 46 + i * 21, words, i ? { class: 'dim' } : { style: 'font-size:14px;font-weight:600' })).join('') + marks + '<g transform="translate(0 ' + top + ')">' + source.innerHTML + '</g>' + text(0, tall - 9, ['EDGAR', raw.first + ' – ' + raw.last, filterText(state)].filter(Boolean).join(' · '), { class: 'dim' }) + '</g>';
     const image = new Image(), url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml' }));
-    image.onload = () => { const canvas = document.createElement('canvas'); canvas.width = (W + 40) * 2; canvas.height = tall * 2; canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url); canvas.toBlob(blob => save(blob, fileName('png'))); };
+    image.onload = () => { const canvas = document.createElement('canvas'); canvas.width = wide * 2; canvas.height = tall * 2; canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url); canvas.toBlob(blob => save(blob, fileName('png'))); };
     image.src = url;
   }
+  const saveTable = i => save(new Blob([String.fromCharCode(0xfeff) + sheets[i].map(row => (row.section ? [row.section] : row).map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(',')).join('\r\n')], { type: 'text/csv' }), fileName('csv').replace('tables', 'table-' + ['1', '1b', '2', '3'][i]));
+
   const tip = document.getElementById('tip');
+  function say(words, x, y) {
+    tip.hidden = !words; if (!words) return;
+    tip.textContent = words;
+    tip.style.left = Math.max(4, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + 'px'; tip.style.top = Math.min(y + 14, innerHeight - tip.offsetHeight - 8) + 'px';
+  }
   function showTip(event) {
     const near = name => event.target.closest ? event.target.closest(name) : null, node = near('[data-i]'), cross = document.getElementById('cross'), chart = near('.chart svg');
     let words = node ? hits[node.dataset.i].tip : '';
     if (cross) cross.setAttribute('visibility', 'hidden');
-    if (cross && chart && curves) {
+    if (!node && cross && chart && curves) {
       const box = chart.getBoundingClientRect(), x = (event.clientX - box.left) * W / box.width;
       if (x >= curves.a && x <= curves.b) {
         const part = (x - curves.a) / (curves.b - curves.a), field = curves.field, v = field.log ? curves.low * (curves.high / curves.low) ** part : curves.low + (curves.high - curves.low) * part;
         cross.setAttribute('visibility', 'visible'); cross.setAttribute('transform', 'translate(' + x.toFixed(1) + ' 0)');
-        words = '≤ ' + field.show(v) + '\n' + curves.groups.map(group => group.name + '　' + pctText(group.values.filter(value => value <= v).length / group.values.length)).join('\n');
+        words = '≤ ' + field.show(field.id === 'contract_year' ? Math.floor(v) : v) + '\n' + curves.groups.map(group => group.name + '　' + pctText(group.values.filter(value => value <= v).length / group.values.length)).join('\n');
       }
     }
-    tip.hidden = !words; if (!words) return;
-    tip.textContent = words;
-    tip.style.left = Math.min(event.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = Math.min(event.clientY + 14, innerHeight - tip.offsetHeight - 8) + 'px';
+    say(words, event.clientX, event.clientY);
+  }
+  function list(i) {
+    const found = hits[i]; if (!found.rows.length) return;
+    back = scrollY; picked = { ...found, i, shown: PAGE }; tip.hidden = true; draw();
+    const place = document.getElementById('contracts'); place.scrollIntoView({ block: 'start' }); place.focus({ preventScroll: true });
   }
   document.addEventListener('pointermove', showTip);
+  document.addEventListener('focusin', event => { if (event.target.matches('.mark[data-i]') && event.target.matches(':focus-visible')) { const box = event.target.getBoundingClientRect(); say(hits[event.target.dataset.i].tip, box.right, box.top); } });
+  document.addEventListener('focusout', () => { tip.hidden = true; });
+  document.addEventListener('keydown', event => {
+    if (!event.target.matches || !event.target.matches('.mark[data-i]')) return;
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); list(event.target.dataset.i); return; }
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]; if (!step) return;
+    event.preventDefault();
+    const marks = [...event.target.closest('svg').querySelectorAll('.mark[data-i]')], next = marks[marks.indexOf(event.target) + step]; if (!next) return;
+    event.target.setAttribute('tabindex', '-1'); next.setAttribute('tabindex', '0'); next.focus();
+  });
   document.addEventListener('change', event => {
-    const { set: key, flag } = event.target.dataset;
-    if (key) set({ [key]: event.target.value }); else if (flag) set({ [flag]: event.target.checked ? 1 : 0 });
+    const { set: key, flag, ask, view } = event.target.dataset, value = event.target.value;
+    if (view) { if (value !== '') set({ ...START, ...parse(views[value]) }); return; }
+    if (ask) { if (value !== '') set({ ...START, ...PRESETS[value][1] }); }
+    else if (key === 'by') set({ by: value, ...(value || state.c !== 'box' ? {} : { c: 'hist' }) });
+    else if (key) set({ [key]: value }); else if (flag) set({ [flag]: event.target.checked ? 1 : 0 });
   });
   document.addEventListener('click', event => {
     const node = event.target.closest('button,[data-i]'); if (!node) return;
-    if (node.dataset.i !== undefined) { const found = hits[node.dataset.i]; if (found.rows.length) { picked = found; tip.hidden = true; draw(); document.getElementById('contracts').scrollIntoView({ block: 'start' }); } return; }
-    if (node.dataset.change) set(JSON.parse(node.dataset.change));
-    else if (node.dataset.field) set({ v: 'one', f: node.dataset.field });
-    else if (node.dataset.preset) set({ ...START, ...PRESETS[node.dataset.preset][1] });
+    const { i, change, field, clear, go, csv } = node.dataset, brief = words => { node.textContent = words; setTimeout(() => { node.textContent = t(node.id); }, 2000); };
+    if (i !== undefined) list(i);
+    else if (change) set(JSON.parse(change));
+    else if (field) set({ v: 'one', f: field });
+    else if (clear) set({ [clear]: '' });
+    else if (go) document.getElementById(go).scrollIntoView({ block: 'start' });
+    else if (csv !== undefined) saveTable(Number(csv));
     else if (node.id === 'reset') set({ from: '', to: '', ...Object.fromEntries(FILTERS.map(id => [id, ''])) });
-    else if (node.id === 'lang') { lang = 1 - lang; set({}); }
-    else if (node.id === 'close') { picked = null; draw(); }
+    else if (node.id === 'save') { const here = query(state); keep(views.includes(here) ? views.filter(item => item !== here) : [...views, here].slice(-20)); draw(); }
+    else if (node.id === 'extra') { extra = !extra; draw(); }
+    else if (node.id === 'lang') { lang = 1 - lang; history.replaceState(null, '', address()); draw(); }
+    else if (node.id === 'fold') { open = extra = !open; draw(); }
+    else if (node.id === 'more') { picked.shown += PAGE; draw(); }
+    else if (node.id === 'close') { const mark = picked.i; picked = null; draw(); scrollTo(0, back); const from = document.querySelector('.mark[data-i="' + mark + '"]'); if (from) from.focus({ preventScroll: true }); }
     else if (node.id === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
-    else if (node.id === 'copy') { history.replaceState(null, '', address()); navigator.clipboard.writeText(location.href).then(() => { node.textContent = t('copied'); setTimeout(() => { node.textContent = t('copy'); }, 1500); }, () => {}); }
+    else if (node.id === 'copy') { history.replaceState(null, '', address()); try { navigator.clipboard.writeText(location.href).then(() => brief(t('copied')), () => brief(t('failed'))); } catch (error) { brief(t('failed')); } }
     else if (node.id === 'png') savePicture();
-    else if (node.id === 'csv') save(new Blob([String.fromCharCode(0xfeff) + [table[0], ...table[1]].map(row => row.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(',')).join('\r\n')], { type: 'text/csv' }), fileName('csv'));
   });
+  document.addEventListener('fullscreenchange', draw);
+  window.addEventListener('resize', () => { if (room() !== W) draw(); });
   window.addEventListener('hashchange', () => { picked = null; readAddress(); draw(); });
   readAddress(); draw();
 })();
