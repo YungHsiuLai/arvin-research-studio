@@ -28,6 +28,7 @@ button[aria-pressed=true],button[aria-selected=true]{background:var(--green);bor
 .bar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;padding:8px 20px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:3}
 .bar label{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .bar select{font-size:13px;color:var(--ink);max-width:170px}
+.bar .sample select{max-width:240px}
 #fold,.phone{display:none}
 button.link{border-color:transparent;background:none;color:var(--green);text-decoration:underline;text-underline-offset:3px;padding:4px 6px}
 .chip{background:var(--soft);border-color:var(--green);font-size:13px}
@@ -108,7 +109,7 @@ tbody tr.head th{background:var(--soft);font-weight:600}
 .present .answer .say{font-size:32px}
 .present .answer .counts{font-size:19px}
 .present #chart-card h2{font-size:18px}
-@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);padding:12px 12px 30px}.bar{position:static;padding:8px 12px}.top{padding:10px 12px;gap:8px}.top h1{width:100%}.top button{padding:4px 9px;font-size:13px}#full,.side,#extra{display:none}.top small{display:block;margin:0}.answer .say{font-size:20px}.views{margin-left:0}.views select{max-width:210px}.tools .right{margin-left:0}#fold,.phone{display:inline-block}.bar:not(.open) label{display:none}.ask label{display:inline-flex;align-items:center;gap:6px}#contracts{scroll-margin-top:8px}}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);padding:12px 12px 30px}.bar{position:static;padding:8px 12px}.top{padding:10px 12px;gap:8px}.top h1{width:100%}.top button{padding:4px 9px;font-size:13px}#full,.side,#extra{display:none}.top small{display:block;margin:0}.answer .say{font-size:20px}.views{margin-left:0}.views select{max-width:210px}.tools .right{margin-left:0}#fold,.phone{display:inline-block}.bar:not(.open) label:not(.sample){display:none}.ask label{display:inline-flex;align-items:center;gap:6px}#contracts{scroll-margin-top:8px}}
 @media print{.bar,.side,.top button,.tools,.presets{display:none}.page{display:block}.card{break-inside:avoid;margin-bottom:12px}}
 </style>
 </head>
@@ -251,12 +252,12 @@ tbody tr.head th{background:var(--soft);font-weight:600}
   const T = {
     title: ['Contract explorer', '合約資料探索'], sub: ['EDGAR technology licensing contracts · filings ', 'EDGAR 科技授權合約 · 近三年申報 '], back: ['Back to the dataset', '回資料集'], other: ['中文', 'English'],
     all: ['All', '全部'], from: ['Signed from', '簽約年份從'], to: ['to', '到'], reset: ['Clear filters', '清除篩選'], contracts: ['contracts', '份合約'],
-    one: ['One column', '單一欄位'], two: ['Two columns', '兩個欄位'], tables: ['Summary tables', '三張統計表'], every27: ['All columns', '全部欄位'], numbers: ['Number columns', '數字欄位'], classes: ['Category columns', '類別欄位'], names: ['Names, numbers and links', '名稱、編號與連結'], min: ['Min', '最小'], kinds: ['Different values', '有幾種值'], common: ['Most common values', '最常見的值'], complete: ['A value in every column', '每一欄都有值'], filled: ['How complete are the contracts?', '合約填得多完整'], onlyna: ['No hidden value, but some terms do not exist (NA)', '沒有被遮住的，但有些項目合約裡沒有（NA）'], somemissing: ['At least one value is blacked out or not found (missing)', '至少一欄被遮住或查不到（missing）'], completenote: ['A contract counts only if it also shows its milestone amount. In the whole table these are nearly all pharma contracts with larger amounts, so they are not typical.', '連里程碑金額都要有值才算。整張表裡符合的幾乎都是製藥生技，金額也比較大，所以不能代表全部合約。'],
+    one: ['One column', '單一欄位'], two: ['Two columns', '兩個欄位'], tables: ['Summary tables', '三張統計表'], every27: ['All columns', '全部欄位'], numbers: ['Number columns', '數字欄位'], classes: ['Category columns', '類別欄位'], names: ['Names, numbers and links', '名稱、編號與連結'], min: ['Min', '最小'], kinds: ['Different values', '有幾種值'], common: ['Most common values', '最常見的值'], complete: ['A value in every column', '每一欄都有值'], allfilled: ['All 27 columns filled', '27 欄都有值'], sample: ['Contracts', '合約範圍'], filled: ['How complete are the contracts?', '合約填得多完整'], onlyna: ['No hidden value, but some terms do not exist (NA)', '沒有被遮住的，但有些項目合約裡沒有（NA）'], somemissing: ['At least one value is blacked out or not found (missing)', '至少一欄被遮住或查不到（missing）'], completenote: ['A contract counts only if it also shows its milestone amount. In the whole table these are nearly all pharma contracts with larger amounts, so they are not typical.', '連里程碑金額都要有值才算。整張表裡符合的幾乎都是製藥生技，金額也比較大，所以不能代表全部合約。'],
     numbersnote: ['As written in the data file, so the royalty rows include 0% (royalty-free). Amounts are in USD only. A few very large amounts pull the mean up, so read the median.', '照資料檔原本的值計算，所以權利金包含 0%（免權利金）。金額只算美元。少數很大的金額會把平均拉高，所以請看中位數。'], classesnote: ['Up to five values, with contracts and share. The share is taken over contracts with a value.', '最多列五種值，後面是份數和占比；占比的分母是有值的合約。'], namesnote: ['A CIK is the number that the SEC gives to a company. No such term: the company does not file with the SEC.', 'CIK 是 SEC 給公司的編號；「沒有這項」表示該公司沒有向 SEC 申報。'], copy: ['Copy link', '複製連結'], copied: ['Copied', '已複製'], full: ['Full screen', '全畫面'],
     hist: ['Distribution', '分布圖'], cdf: ['Cumulative curve', '累積曲線'], box: ['Compare groups', '分組比較'], bars: ['Counts', '長條圖'], by: ['Group by', '分組'], none: ['No grouping', '不分組'],
     free: ['Include royalty-free contracts', '包含免權利金的合約'], freelow: ['Include rates of 0%', '包含 0% 的費率'], zerolow: ['rate of 0%', '費率是 0%'], toofew: ['Too few contracts for this chart. The table shows what there is.', '份數太少，畫不出這張圖；現有的數字請看下面的表格。'], lacking: ['no usable value in one of the two columns', '其中一欄沒有可用的值'], pct: ['Show percentages', '顯示百分比'], png: ['Save chart (PNG)', '下載圖片'], csv: ['Save table (CSV)', '下載表格'],
     n: ['N', '有值'], na: ['No such term', '沒有這項'], missing: ['Blacked out or not found', '被遮住或查不到'], ccy: ['Not USD', '非美元'], zeros: ['Zeros', '等於 0'], mean: ['Mean', '平均'], sd: ['SD', '標準差'], median: ['Median', '中位數'], max: ['Max', '最大'],
-    group: ['Group', '組別'], value: ['Value', '值'], share: ['Share', '占比'], x: ['Horizontal', '橫軸'], y: ['Vertical', '縱軸'], every: ['All contracts', '全部合約'],
+    group: ['Group', '組別'], value: ['Value', '值'], share: ['Share', '占比'], x: ['Horizontal', '橫軸'], y: ['Vertical', '縱軸'], every: ['All contracts', '全部合約'], overall: ['Overall', '全體'],
     presets: ['Question', '常用問題'], pick: ['Choose a question…', '選一個問題…'], empty: ['No contract has a value here. Clear a filter.', '這個條件下沒有值，請放寬篩選。'],
     listed: ['Contracts behind this mark', '這一格背後的合約'], more: ['Show 100 more', '再看 100 份'], date: ['Signed', '簽約日'], name: ['Contract', '合約'], parties: ['Licensor → licensee', '授權方 → 被授權方'], open: ['SEC file', 'SEC 原文'], close: ['Close', '收起'],
     half: ['middle half of the contracts', '中間一半的合約'], tails: ['10th to 90th percentile', '第 10 到第 90 百分位'], fewnote: ['Groups with fewer than 30 contracts: one contract can move the number.', '不到 30 份的組，數字容易受單一合約影響。'],
@@ -354,7 +355,6 @@ tbody tr.head th{background:var(--soft);font-weight:600}
     ['f', 'x', 'y'].forEach(key => { if (!FIELD[out[key]]) out[key] = START[key]; });
     if (!SPLITS.includes(out.by) || out.by === out.f) out.by = '';
     if (!['all', 'one', 'two', 'tables'].includes(out.v)) out.v = 'one';
-    if (out.v !== 'all') out.complete = 0;
     if (!['hist', 'cdf', 'box'].includes(out.c)) out.c = 'hist';
     if (FIELD[out.f].kind === 'cat') out.c = out.by || out.c === 'box' ? 'box' : 'hist';
     if (out.v === 'one' && out.c === 'box' && !out.by) out.by = out.f === 'exclusivity' ? 'cross_border' : 'exclusivity';
@@ -367,12 +367,13 @@ tbody tr.head th{background:var(--soft);font-weight:600}
     state = parse(location.hash); if (![...new URLSearchParams(location.hash.slice(1)).keys()].some(key => key in START)) { state.v = 'all'; state.complete = 1; }   // the page opens with the plain table
   }
   const set = change => { state = parse(query({ ...state, ...change })); picked = null; if (address() !== location.hash) history.pushState(null, '', address()); draw(); };
-  const chosen = () => ROWS.filter(row => FILTERS.every(id => !state[id] || row[id] === state[id])
+  const isComplete = row => raw.columns.every(name => !C.isBlank(row[name]));
+  const chosen = everyone => ROWS.filter(row => (everyone || !state.complete || isComplete(row)) && FILTERS.every(id => !state[id] || row[id] === state[id])
     && (!state.from || row.contract_year >= Number(state.from)) && (!state.to || row.contract_year <= Number(state.to)));
   const PRESET = PRESETS.map(preset => query(parse(query({ ...START, ...preset[1] }))));
-  const presetOf = from => PRESET.indexOf(query({ ...from, embed: 0 }));
-  const filterText = from => FILTERS.filter(id => from[id]).map(id => word(id, from[id])).concat(from.from || from.to ? (from.from || '…') + '–' + (from.to || '…') : []).join(' · ');
-  const nameOf = from => { const preset = presetOf(from); return preset >= 0 ? PRESETS[preset][0][lang] : [from.v === 'all' ? t('every27') + (from.complete ? ' · ' + t('complete') : '') : from.v === 'tables' ? t('tables') : from.v === 'two' ? label(from.x) + ' × ' + label(from.y) : label(from.f), from.v === 'one' && from.by ? label(from.by) : '', from.v === 'one' && from.c === 'cdf' ? t('cdf') : '', filterText(from)].filter(Boolean).join(' · '); };
+  const presetOf = from => PRESET.indexOf(query({ ...from, embed: 0, complete: 0 }));
+  const filterText = from => (from.complete ? [t('allfilled')] : []).concat(FILTERS.filter(id => from[id]).map(id => word(id, from[id]))).concat(from.from || from.to ? (from.from || '…') + '–' + (from.to || '…') : []).join(' · ');
+  const nameOf = from => { const preset = presetOf(from); return preset >= 0 ? PRESETS[preset][0][lang] : [from.v === 'all' ? t('every27') : from.v === 'tables' ? t('tables') : from.v === 'two' ? label(from.x) + ' × ' + label(from.y) : label(from.f), from.v === 'one' && from.by ? label(from.by) : '', from.v === 'one' && from.c === 'cdf' ? t('cdf') : '', filterText(from)].filter(Boolean).join(' · '); };
 
   /* Views saved in this browser only. */
   const STORE = 'contract-explorer-views';
@@ -393,7 +394,7 @@ tbody tr.head th{background:var(--soft);font-weight:600}
   /* A category keeps its colour when a filter changes the order of the groups. */
   const fixed = {};
   const colorOf = (field, key, i) => { const all = fixed[field] = fixed[field] || C.count(ROWS, field).items.map(item => item.key); return COLORS[all.length <= 5 ? all.indexOf(key) : i % 5]; };
-  const lines = (rows, field) => state.by ? drawn(split(rows, state.by).map(group => ({ ...group, data: valued(group.rows, field) })), 5, 5).map((group, i) => ({ ...group, color: colorOf(state.by, group.key, i) })) : [{ key: '', name: t('every'), color: BLUE, data: valued(rows, field) }].filter(group => group.data.length);
+  const lines = (rows, field) => state.by ? drawn(split(rows, state.by).map(group => ({ ...group, data: valued(group.rows, field) })), 5, 5).map((group, i) => ({ ...group, color: colorOf(state.by, group.key, i) })) : [{ key: '', name: t('overall'), color: BLUE, data: valued(rows, field) }].filter(group => group.data.length);
   /* The largest categories; the rest is added up as "Other", so that shares still add to 100%. */
   function largest(items, limit) {
     if (items.length <= limit) return items.map(item => ({ ...item, has: value => value === item.key }));
@@ -491,7 +492,7 @@ tbody tr.head th{background:var(--soft);font-weight:600}
   function boxes(rows, field, by) {
     const groups = drawn(split(rows, by).map(group => ({ ...group, data: valued(group.rows, field) })), 15, 5);
     if (!groups.length) return '';
-    const list = [{ name: t('every'), data: valued(rows, field), whole: true }, ...groups].map(group => ({ ...group, s: C.describe(group.data, field.id) }));
+    const list = [{ name: t('overall'), data: valued(rows, field), whole: true }, ...groups].map(group => ({ ...group, s: C.describe(group.data, field.id) }));
     const small = narrow(), pair = groups.length === 2, a = small ? 12 : reach(list.map(group => counted_(group.name, group.data.length)), 300), b = W - (small ? 62 : 84), high = small ? 50 : list.length <= 3 ? 54 : 36, start = small ? 80 : 58, ax = axis(field, Math.min(...list.map(group => group.s.p10)), Math.max(...list.map(group => group.s.p90))), X = scale(field, ax.low, ax.high, a, b), end = start + high * list.length;
     let out = '', x = small ? 6 : list.some(group => group.s.n < 30) ? 60 : a - 6;
     [[t('median'), at => tag('circle', { cx: at + 12, cy: 12, r: 6, fill: '#666666' })], [t('half'), at => line(at + 5, 12, at + 23, 12, '#666666', 10, { opacity: 0.4, 'stroke-linecap': 'round' })], [t('tails'), at => line(at, 12, at + 28, 12, '#666666', 2, { opacity: 0.45 })], ...(!pair && list.some(group => group.s.n < 30) ? [[t('under30'), at => tag('circle', { cx: at + 12, cy: 12, r: 5, fill: '#fff', stroke: GREY, 'stroke-width': 2.5 })]] : [])].forEach(([name, glyph], k) => {
@@ -603,7 +604,7 @@ tbody tr.head th{background:var(--soft);font-weight:600}
     const s = C.describe(rows, field.id, positive(field)), show = key => s.n && Number.isFinite(s[key]) ? field.show(s[key]) : '—', year = field.id === 'contract_year';
     return [name, ...[s.n, s.na, s.missing, s.other, s.zeros].map(thousands), year ? '—' : show('mean'), year ? '—' : show('sd'), ...['p10', 'p25', 'median', 'p75', 'p90', 'max'].map(show)];
   };
-  const numberTable = (rows, field, by) => [[t('group'), ...statHead()], [statRow(t('every'), rows, field), ...(by ? split(rows, by) : []).map(group => statRow(group.name, group.rows, field))]];
+  const numberTable = (rows, field, by) => [[t('group'), ...statHead()], [statRow(t('overall'), rows, field), ...(by ? split(rows, by) : []).map(group => statRow(group.name, group.rows, field))]];
   function categoryTable(rows, field) {
     const counted = C.count(rows, field.id);
     return [[t('value'), t('yes'), t('share')], counted.items.map(item => [word(field.id, item.key), thousands(item.n), pctText(item.n / counted.n)]).concat([[t('na'), thousands(counted.blank.NA), '—'], [t('missing'), thousands(counted.blank.missing), '—']])];
@@ -611,7 +612,7 @@ tbody tr.head th{background:var(--soft);font-weight:600}
   /* Every category of both columns: share of the row and number of contracts. */
   function crossTable(rows, across, down) {
     const cols = C.count(rows, across.id).items;
-    return [[label(down.id), t('n'), ...cols.map(col => word(across.id, col.key)), t('na'), t('missing')], [{ name: t('every'), rows }, ...split(rows, down.id)].map(group => {
+    return [[label(down.id), t('n'), ...cols.map(col => word(across.id, col.key)), t('na'), t('missing')], [{ name: t('overall'), rows }, ...split(rows, down.id)].map(group => {
       const c = C.count(group.rows, across.id), got = new Map(c.items.map(item => [item.key, item.n]));
       return [group.name, thousands(c.n), ...cols.map(col => { const n = got.get(col.key) || 0; return n ? pctText(n / c.n) + ' (' + thousands(n) + ')' : '0'; }), thousands(c.blank.NA), thousands(c.blank.missing)];
     })];
@@ -760,11 +761,10 @@ tbody tr.head th{background:var(--soft);font-weight:600}
   };
   const PLAIN = { same_country: ['Same country', '雙方是否同一國'], currency: ['Currency', '幣別'], contract_id: ['Contract number', '合約編號'], title: ['Title', '合約名稱'], licensor: ['Licensor', '授權方'], licensee: ['Licensee', '被授權方'], licensor_cik: ['Licensor CIK', '授權方 CIK'], licensee_cik: ['Licensee CIK', '被授權方 CIK'], source_url: ['Link to the SEC file', 'SEC 原文連結'] };
   const headCell = (code, chart) => ({ code, chart: FIELD[chart] ? chart : '', name: PLAIN[code] ? PLAIN[code][lang] : label(chart), toString() { return this.name + ' (' + code + ')'; } });
-  const isComplete = row => raw.columns.every(name => !C.isBlank(row[name]));
   function allColumns(every) {
     const full = every.filter(isComplete), rows = state.complete ? full : every, columns = Object.values(ALL).flat().length;
     const hidden = every.filter(row => raw.columns.some(name => row[name] === C.MISSING)).length, piece = n => every.length ? pctText(n / every.length) : '—';
-    const top = '<section class="card"><p class="say">' + (lang ? thousands(every.length) + ' 份合約裡，' + columns + ' 欄全部都有值的有 ' + bold(thousands(full.length)) + ' 份（' + piece(full.length) + '）' : bold(thousands(full.length)) + ' of ' + say_('contracts', every.length) + ' (' + piece(full.length) + ') have a value in all ' + columns + ' columns') + '</p><div class="tools"><span class="seg">' + button({ complete: 1 }, t('complete') + ' (' + thousands(full.length) + ')', state.complete) + button({ complete: 0 }, t('every') + ' (' + thousands(every.length) + ')', !state.complete) + '</span></div>' + (state.complete ? '<p>' + esc(t('completenote')) + '</p>' : '') + '</section>';
+    const top = '<section class="card"><p class="say">' + (lang ? thousands(every.length) + ' 份合約裡，' + columns + ' 欄全部都有值的有 ' + bold(thousands(full.length)) + ' 份（' + piece(full.length) + '）' : bold(thousands(full.length)) + ' of ' + say_('contracts', every.length) + ' (' + piece(full.length) + ') have a value in all ' + columns + ' columns') + '</p>' + (state.complete ? '<p>' + esc(t('completenote')) + '</p>' : '') + '</section>';
     const which = ' · ' + t(state.complete ? 'complete' : 'every') + ' (' + thousands(rows.length) + ')';
     const some = (c, name, limit) => c.items.slice(0, limit).map(item => name(item.key) + ' ' + thousands(item.n) + ' (' + pctText(item.n / c.n) + ')').join(lang ? '、' : ', ') || '—';
     return top
@@ -799,16 +799,16 @@ tbody tr.head th{background:var(--soft);font-weight:600}
     hits = []; curves = null; sheets = []; omitted = []; sparse = false; W = room();
     document.documentElement.lang = lang ? 'zh-TW' : 'en';
     document.title = t('title') + ' · Arvin Research Studio';
-    const rows = chosen(), body = state.v === 'two' ? twoFields(rows) : state.v === 'all' ? allColumns(rows) : state.v === 'tables' ? threeTables(rows) : oneField(rows), app = document.getElementById('app'), full = Boolean(document.fullscreenElement);
+    const rows = chosen(), body = state.v === 'two' ? twoFields(rows) : state.v === 'all' ? allColumns(chosen(true)) : state.v === 'tables' ? threeTables(rows) : oneField(rows), app = document.getElementById('app'), full = Boolean(document.fullscreenElement);
     document.body.classList.toggle('embed', Boolean(state.embed)); document.body.classList.toggle('present', full);
     if (state.embed) { app.innerHTML = body; return; }
     const span = [['', t('all')]]; for (let y = 1999; y <= last; y += 1) span.push([String(y), String(y)]);
     const now = document.activeElement, data = now && now.dataset ? now.dataset : {}, part = ['set', 'field', 'flag', 'change', 'view', 'ask', 'go'].find(key => data[key] !== undefined);
     const active = part ? '[data-' + part + '="' + CSS.escape(data[part]) + '"]' : now && now.id && now !== document.body ? '#' + CSS.escape(now.id) : '';
     const pick = id => id === 'from' || id === 'to' ? picker(id, state[id], span, t(id)) : picker(id, state[id], [['', t('all')], ...C.count(ROWS, id).items.map(item => [item.key, word(id, item.key)])], label(id));
-    const hidden = EXTRA.filter(id => state[id]), used = FILTERS.concat('from', 'to').filter(id => state[id]).length;
-    app.innerHTML = '<header class="top"><h1>' + esc(t('title')) + '<small>' + esc(t('sub')) + raw.first + ' – ' + raw.last + '</small></h1><span class="seg">' + ['all', 'one', 'two', 'tables'].map(id => button(id === 'all' ? { v: id, complete: 1 } : { v: id }, t(id === 'all' ? 'every27' : id), state.v === id)).join('') + '</span><button type="button" id="lang">' + t('other') + '</button><a href="edgar-technology-licensing-contracts.html?lang=' + (lang ? 'zh-TW' : 'en') + '#analysis">' + t('back') + '</a></header>'
-      + '<div class="bar' + (open ? ' open' : '') + '"><button type="button" id="fold" aria-expanded="' + open + '">' + t('filters') + (used ? ' (' + used + ')' : '') + '</button>' + MAIN.map(pick).join('') + (extra ? EXTRA.map(pick).join('') : '') + '<button type="button" id="extra" aria-expanded="' + extra + '">' + t(extra ? 'fewerfilters' : 'morefilters') + '</button>'
+    const hidden = EXTRA.filter(id => state[id]), used = FILTERS.concat('from', 'to', 'complete').filter(id => state[id]).length;
+    app.innerHTML = '<header class="top"><h1>' + esc(t('title')) + '<small>' + esc(t('sub')) + raw.first + ' – ' + raw.last + '</small></h1><span class="seg">' + ['all', 'one', 'two', 'tables'].map(id => button({ v: id }, t(id === 'all' ? 'every27' : id), state.v === id)).join('') + '</span><button type="button" id="lang">' + t('other') + '</button><a href="edgar-technology-licensing-contracts.html?lang=' + (lang ? 'zh-TW' : 'en') + '#analysis">' + t('back') + '</a></header>'
+      + '<div class="bar' + (open ? ' open' : '') + '"><button type="button" id="fold" aria-expanded="' + open + '">' + t('filters') + (used ? ' (' + used + ')' : '') + '</button><label class="sample">' + esc(t('sample')) + ' <select data-set="complete"' + (state.complete ? ' class="on"' : '') + '>' + options([['0', t('every') + ' (' + thousands(ROWS.length) + ')'], ['1', t('allfilled') + ' (' + thousands(ROWS.filter(isComplete).length) + ')']], state.complete ? 1 : 0) + '</select></label>' + MAIN.map(pick).join('') + (extra ? EXTRA.map(pick).join('') : '') + '<button type="button" id="extra" aria-expanded="' + extra + '">' + t(extra ? 'fewerfilters' : 'morefilters') + '</button>'
       + (extra ? '' : hidden.map(id => '<button type="button" class="chip" data-clear="' + id + '" aria-label="' + esc(t('remove') + ' ' + state[id]) + '">' + esc(id === 'from' ? '≥ ' + state[id] : id === 'to' ? '≤ ' + state[id] : word(id, state[id])) + ' ×</button>').join('')) + (used ? '<button type="button" id="reset" class="link">' + t('reset') + '</button>' : '') + '<span class="count" role="status"><b>' + thousands(rows.length) + '</b> ' + say_('contracts', rows.length).split(' ').slice(1).join(' ') + '</span></div>'
       + '<div class="page' + (state.v === 'one' ? '' : ' wide ' + state.v) + '">' + (state.v === 'one' ? '<nav class="side" aria-label="' + esc(t('field')) + '">' + side() + '</nav>' : '') + '<main class="main"><div class="ask"><label>' + t('presets') + ' <select data-ask="1">' + options([['', t('pick')], ...PRESETS.map((preset, i) => [i, preset[0][lang]])], presetOf(state) < 0 ? '' : presetOf(state)) + '</select></label>' + (state.v === 'one' ? '<span class="phone">' + picker('f', state.f, FIELDS.map(field => [field.id, label(field.id)]), t('field')) + '</span>' : '') + savedViews() + '</div>' + body + contractList() + '</main></div>';
     /* One Tab stop per chart; the arrow keys move between its marks. */
@@ -816,7 +816,7 @@ tbody tr.head th{background:var(--soft);font-weight:600}
     const again = active && app.querySelector(active); if (again) again.focus({ preventScroll: true });
   }
 
-  const fileName = extension => 'edgar-contracts-' + (state.v === 'one' ? state.f + (state.by ? '-by-' + state.by : '') : state.v === 'two' ? state.x + '-' + state.y : state.v === 'all' ? 'all-tables' + (state.complete ? '-complete' : '') : 'tables') + '.' + extension;
+  const fileName = extension => 'edgar-contracts-' + (state.v === 'one' ? state.f + (state.by ? '-by-' + state.by : '') : state.v === 'two' ? state.x + '-' + state.y : state.v === 'all' ? 'all-tables' : 'tables') + (state.complete ? '-27-filled' : '') + '.' + extension;
   function save(blob, name) { const link = document.createElement('a'), url = URL.createObjectURL(blob); link.href = url; link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
   function savePicture() {
     const source = document.querySelector('.chart svg'); if (!source) return;
@@ -870,7 +870,7 @@ tbody tr.head th{background:var(--soft);font-weight:600}
   document.addEventListener('change', event => {
     const { set: key, flag, ask, view } = event.target.dataset, value = event.target.value;
     if (view) { if (value !== '') set({ ...START, ...parse(views[value]) }); return; }
-    if (ask) { if (value !== '') set({ ...START, ...PRESETS[value][1] }); }
+    if (ask) { if (value !== '') set({ ...START, ...PRESETS[value][1], complete: state.complete }); }
     else if (key === 'by') set({ by: value, ...(value || state.c !== 'box' ? {} : { c: 'hist' }) });
     else if (key) set({ [key]: value }); else if (flag) set({ [flag]: event.target.checked ? 1 : 0 });
   });
@@ -883,7 +883,7 @@ tbody tr.head th{background:var(--soft);font-weight:600}
     else if (clear) set({ [clear]: '' });
     else if (go) document.getElementById(go).scrollIntoView({ block: 'start' });
     else if (csv !== undefined) saveTable(Number(csv));
-    else if (node.id === 'reset') set({ from: '', to: '', ...Object.fromEntries(FILTERS.map(id => [id, ''])) });
+    else if (node.id === 'reset') set({ from: '', to: '', complete: 0, ...Object.fromEntries(FILTERS.map(id => [id, ''])) });
     else if (node.id === 'save') { const here = query(state); keep(views.includes(here) ? views.filter(item => item !== here) : [...views, here].slice(-20)); draw(); }
     else if (node.id === 'extra') { extra = !extra; draw(); }
     else if (node.id === 'lang') { lang = 1 - lang; history.replaceState(null, '', address()); draw(); }
